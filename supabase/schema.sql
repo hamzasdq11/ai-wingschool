@@ -195,9 +195,17 @@ grant execute on function public.stats_payload() to service_role;
 
 -- Email notifications are driven by Database Webhooks, configured in the
 -- dashboard (not here, so the shared secret stays out of git):
---   Dashboard → Integrations → Database Webhooks → Create: one webhook
---   per table (registrations, demo_requests), event INSERT, type
---   HTTP request, method POST, URL https://<your-domain>/api/notify,
---   HTTP header  x-webhook-secret: <same value as the Vercel env var
---   SUPABASE_WEBHOOK_SECRET>.
+--   Dashboard → Integrations → Database Webhooks → Create, one per table:
+--     - demo_requests: event INSERT.
+--     - registrations: events INSERT *and* UPDATE. Rows are inserted
+--       unverified and only become real applications when verified_at
+--       flips on UPDATE, so api/notify.ts emails exactly once — on that
+--       null→set transition. An INSERT-only webhook here means a
+--       verification NEVER notifies (the insert is unverified, the
+--       verify is an update it isn't listening for).
+--   Type HTTP request, method POST. Pass the shared secret as a URL query
+--   param — https://<your-domain>/api/notify?secret=<SUPABASE_WEBHOOK_SECRET>
+--   — NOT as an x-webhook-secret header: Supabase masks the header value on
+--   edit, so a later save silently blanks it and the function returns 401
+--   (no email). Changing SUPABASE_WEBHOOK_SECRET in Vercel needs a redeploy.
 -- The receiving function is api/notify.ts; setup steps in README.md.
