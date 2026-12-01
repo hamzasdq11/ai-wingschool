@@ -36,6 +36,27 @@ export const PAGE_META = {
     description:
       "The terms that govern use of aiwingschool.com and participation in WingsQuest 2026 and the AI Builder Program.",
   },
+  labs: {
+    path: "/labs",
+    title: "Free Coding & AI Labs for Classes 6–10 | AI Wingschool",
+    description:
+      "Free, hands-on block-coding labs for Classes 6–10: guide a plane with loops and conditionals, draw with code, and build a spam filter to see how AI learns.",
+  },
+  labFlightPath: {
+    path: "/labs/flight-path",
+    title: "Flight Path: Block Coding Puzzles | AI Wingschool Labs",
+    description: "Guide a paper plane to the airport with drag-and-drop code. Six puzzles covering sequences, loops and conditionals.",
+  },
+  labSkySketch: {
+    path: "/labs/sky-sketch",
+    title: "Sky Sketch: Draw with Code | AI Wingschool Labs",
+    description: "Program a pen to draw squares, stars and flowers with block code, and learn the geometry of turns.",
+  },
+  labSpamFilter: {
+    path: "/labs/spam-filter",
+    title: "Spam Filter: Build Your First AI Classifier | AI Wingschool Labs",
+    description: "Write rules that sort spam from safe messages, then test them on new data to see how AI models learn and generalise.",
+  },
   notFound: {
     path: "/",
     title: "Page Not Found | AI Wingschool",

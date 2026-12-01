@@ -12,6 +12,7 @@ const programLinks = [
   { label: "How it works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#faq" },
   { label: "WingsQuest 2026", href: "/#wingsquest" },
+  { label: "Free coding labs", href: "/labs" },
   { label: "FAQ", href: "/#faq" },
 ];
 

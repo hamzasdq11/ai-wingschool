@@ -18,6 +18,7 @@ const ROUTES = [
   { path: "/register", meta: PAGE_META.register, outFiles: ["dist/register.html", "dist/register/index.html"] },
   { path: "/privacy", meta: PAGE_META.privacy, outFiles: ["dist/privacy.html", "dist/privacy/index.html"] },
   { path: "/terms", meta: PAGE_META.terms, outFiles: ["dist/terms.html", "dist/terms/index.html"] },
+  { path: "/labs", meta: PAGE_META.labs, outFiles: ["dist/labs.html", "dist/labs/index.html"] },
 ];
 
 const esc = (s) =>

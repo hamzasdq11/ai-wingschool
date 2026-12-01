@@ -8,6 +8,7 @@ type NavItem = { label: string; href: string };
 const defaultLinks: NavItem[] = [
   { label: "How it works", href: "/#how-it-works" },
   { label: "WingsQuest 2026", href: "/#wingsquest" },
+  { label: "Labs", href: "/labs" },
   { label: "FAQ", href: "/#faq" },
 ];
 

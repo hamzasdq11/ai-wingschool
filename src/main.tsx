@@ -24,7 +24,7 @@ const app = (
 // Prerendered routes ship with their HTML already in #root; hydrate those.
 // Any other URL is served the home template as a fallback, which won't match
 // the 404 route's tree, so render from scratch instead.
-const PRERENDERED = ['/', '/register', '/privacy', '/terms']
+const PRERENDERED = ['/', '/register', '/privacy', '/terms', '/labs']
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
 if (container.firstElementChild && PRERENDERED.includes(path)) {
