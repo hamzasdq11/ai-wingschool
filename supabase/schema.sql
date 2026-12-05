@@ -1,19 +1,28 @@
--- WingsQuest data tables. Idempotent: safe to run the whole file again
+-- AI Wingschool data tables. Idempotent: safe to run the whole file again
 -- in the Supabase SQL Editor (Dashboard → SQL Editor → New query).
 
--- Registrations (WingsQuest application form on /register)
+-- Registrations (AI Builder Program enrolment form on /register)
 create table if not exists public.registrations (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
   student text not null check (char_length(trim(student)) between 1 and 120),
   grade smallint not null check (grade between 6 and 10),
-  school text not null check (char_length(trim(school)) between 1 and 120),
-  board text not null check (board in ('CBSE','ICSE','State Board','IB','Cambridge (IGCSE)','Other')),
+  school text check (char_length(trim(school)) between 1 and 120),
+  board text check (board in ('CBSE','ICSE','State Board','IB','Cambridge (IGCSE)','Other')),
   city text not null check (char_length(trim(city)) between 1 and 80),
   email text not null check (email ~* '^[^\s@]+@[^\s@]+\.[^\s@]+$' and char_length(email) <= 254),
   phone text not null check (phone ~ '^[6-9][0-9]{9}$'),
   interest text not null default '' check (char_length(interest) <= 220)
 );
+
+-- The enrolment form no longer asks for school or board: they were
+-- collected to seat students by curriculum for the graded Challenge,
+-- which no longer exists. Existing rows keep whatever they have; new
+-- rows simply leave these null. The `board` check constraint stays as
+-- written because a CHECK passes on null, so legacy values are still
+-- validated while new rows are free to omit it.
+alter table public.registrations alter column school drop not null;
+alter table public.registrations alter column board drop not null;
 
 -- Set once the applicant proves ownership of the email via the OTP
 -- step. api/register.ts inserts the row immediately on submit with

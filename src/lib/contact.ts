@@ -12,30 +12,26 @@ export function whatsappUrl(text?: string) {
 
 export const WHATSAPP_URL = whatsappUrl();
 
-export type WingsQuestApplication = {
+export type ProgramApplication = {
   student: string;
   grade: string;
-  school: string;
-  board: string;
   city: string;
   email: string;
   phone: string;
 };
 
-function applicationLines(app: WingsQuestApplication) {
+function applicationLines(app: ProgramApplication) {
   return [
     `Student: ${app.student}`,
     `Class: ${app.grade}`,
-    `School: ${app.school}`,
-    `Board: ${app.board}`,
     `City: ${app.city}`,
     `Email: ${app.email}`,
     `Phone: ${app.phone}`,
   ];
 }
 
-export function applicationMailto(app: WingsQuestApplication) {
+export function applicationMailto(app: ProgramApplication) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    "WingsQuest 2026 Application",
+    "AI Builder Program enrolment",
   )}&body=${encodeURIComponent(applicationLines(app).join("\n"))}`;
 }

@@ -34,13 +34,9 @@ const MAX_ATTEMPTS = 5;
 const EMAIL_HOURLY_CAP = 6;
 const IP_HOURLY_CAP = 30;
 
-const BOARDS = ["CBSE", "ICSE", "State Board", "IB", "Cambridge (IGCSE)", "Other"];
-
 type Application = {
   student: string;
   grade: number;
-  school: string;
-  board: string;
   city: string;
   email: string;
   phone: string;
@@ -61,8 +57,6 @@ function validateApplication(raw: unknown): Application | null {
   const a = raw as Record<string, unknown>;
   const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const student = str(a.student);
-  const school = str(a.school);
-  const board = str(a.board);
   const city = str(a.city);
   const email = str(a.email).toLowerCase();
   const phone = str(a.phone);
@@ -71,15 +65,13 @@ function validateApplication(raw: unknown): Application | null {
   if (
     student.length < 1 || student.length > 120 ||
     !Number.isInteger(grade) || grade < 6 || grade > 10 ||
-    school.length < 1 || school.length > 120 ||
-    !BOARDS.includes(board) ||
     city.length < 1 || city.length > 80 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
     !/^[6-9][0-9]{9}$/.test(phone)
   ) {
     return null;
   }
-  return { student, grade, school, board, city, email, phone, interest };
+  return { student, grade, city, email, phone, interest };
 }
 
 type AttributionColumns = {

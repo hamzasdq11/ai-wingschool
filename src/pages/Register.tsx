@@ -7,36 +7,15 @@ import { PAGE_META, usePageMeta } from "../lib/seo";
 import { getAttribution, track } from "../lib/analytics";
 
 const facts = [
-  { value: "3 phases", label: "One journey" },
+  { value: "4 weeks", label: "Live, hands-on" },
   { value: "Classes 6–10", label: "Across India" },
-  { value: "28 August", label: "Phase One begins" },
-];
-
-const journey = [
-  {
-    number: "01",
-    title: "The Challenge",
-    desc: "Sixty minutes of reasoning, curiosity and builder instinct. This is where every WingsQuest journey begins.",
-  },
-  {
-    number: "02",
-    title: "The AI Builder Program",
-    desc: "Selected participants turn ideas into something real, guided through an intensive building experience.",
-  },
-  {
-    number: "03",
-    title: "Flagship Expo Day",
-    desc: "The strongest builders present their work live before IIT/IIM mentors and industry experts panel.",
-  },
-  
+  { value: "Small cohorts", label: "Limited seats" },
 ];
 
 type FieldName =
   | "student"
   | "grade"
   | "city"
-  | "school"
-  | "board"
   | "email"
   | "phone";
 
@@ -46,11 +25,7 @@ const FIELD_ORDER: FieldName[] = [
   "phone",
   "grade",
   "city",
-  "school",
-  "board",
 ];
-
-const BOARDS = ["CBSE", "ICSE", "State Board", "IB", "Cambridge (IGCSE)", "Other"];
 
 const SPARK_MAX = 180;
 
@@ -167,8 +142,6 @@ export function Register() {
   const [student, setStudent] = useState("");
   const [grade, setGrade] = useState("");
   const [city, setCity] = useState("");
-  const [school, setSchool] = useState("");
-  const [board, setBoard] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState(""); // 10 digits, unformatted
   const [spark, setSpark] = useState("");
@@ -221,8 +194,6 @@ export function Register() {
     student: useRef<HTMLInputElement>(null),
     grade: useRef<HTMLSelectElement>(null),
     city: useRef<HTMLInputElement>(null),
-    school: useRef<HTMLInputElement>(null),
-    board: useRef<HTMLSelectElement>(null),
     email: useRef<HTMLInputElement>(null),
     phone: useRef<HTMLInputElement>(null),
   };
@@ -232,8 +203,6 @@ export function Register() {
     student,
     grade,
     city,
-    school,
-    board,
     email,
     phone,
   };
@@ -246,10 +215,6 @@ export function Register() {
         return value ? "" : "Select a class.";
       case "city":
         return value.trim() ? "" : "Enter a city.";
-      case "school":
-        return value.trim() ? "" : "Enter the school name.";
-      case "board":
-        return value ? "" : "Select a board.";
       case "email":
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
           ? ""
@@ -276,8 +241,6 @@ export function Register() {
   const application = {
     student: student.trim(),
     grade,
-    school: school.trim(),
-    board,
     city: city.trim(),
     email: email.trim(),
     phone,
@@ -497,14 +460,14 @@ export function Register() {
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pt-14 pb-24 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-16 lg:px-8 lg:pt-20">
           <Reveal className="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
             <p className="section-kicker mb-4">
-              WingsQuest 2026 · Class 6–10
+              AI Builder Program · Class 6–10
             </p>
             <h1 className="section-heading mb-6">
               See how far your{" "}
               <em className="display-script">thinking</em> can take you.
             </h1>
             <p className="section-body max-w-lg">
-              WingsQuest 2026 is a journey for young thinkers, builders and the relentlessly curious. It begins with a 60-minute challenge. How far you go from there is up to you.
+              The AI Builder Program is four weeks of live, hands-on building for young thinkers, makers and the relentlessly curious. You learn how modern AI actually works, build a real project of your own, and present it on the Flagship Expo Day stage.
             </p>
 
             <div className="mt-9 grid gap-y-5 sm:grid-cols-3 sm:gap-x-6">
@@ -528,66 +491,6 @@ export function Register() {
               ))}
             </div>
           </Reveal>
-
-          <Reveal
-            delay={60}
-            className="order-3 lg:order-none lg:col-start-1 lg:row-start-2"
-          >
-            <div className="border-t border-black/8 pt-6">
-              <p className="ui-label mb-6" style={{ color: "#1335b8" }}>
-                Your WingsQuest journey
-              </p>
-              <div className="flex flex-col gap-6">
-                {journey.map((step, idx) => (
-                  <div
-                    key={step.number}
-                    className="relative grid grid-cols-[44px_1fr] items-start gap-4"
-                  >
-                    {idx < journey.length - 1 && (
-                      <span
-                        aria-hidden
-                        className="absolute -bottom-6 left-[21.5px] top-11 w-px"
-                        style={{ background: "rgba(15,15,15,0.12)" }}
-                      />
-                    )}
-                    <span
-                      className="flex h-11 w-11 items-center justify-center rounded-full"
-                      style={{
-                        border: "1px solid rgba(15,15,15,0.14)",
-                        background: "#ffffff",
-                        fontFamily: "var(--font-display)",
-                        fontSize: "0.85rem",
-                        color: "#1335b8",
-                      }}
-                    >
-                      {step.number}
-                    </span>
-                    <div className="pt-1">
-                      <p
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: "1.2rem",
-                          fontWeight: 500,
-                          letterSpacing: "-0.02em",
-                          lineHeight: 1.15,
-                          color: "#0a0a0a",
-                        }}
-                      >
-                        {step.title}
-                      </p>
-                      <p
-                        className="ui-body-sm mt-1.5 max-w-sm"
-                        style={{ color: "rgba(15,15,15,0.55)" }}
-                      >
-                        {step.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
           <Reveal
             delay={120}
             className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24"
@@ -639,7 +542,7 @@ export function Register() {
                   </h2>
                   <p className="ui-body mt-4">
                     Your application is with us. Your entry confirmation and
-                    all official WingsQuest communications will arrive at{" "}
+                    every update about your seat will arrive at{" "}
                     <b style={{ color: "#0a0a0a", fontWeight: 500 }}>
                       {application.email}
                     </b>
@@ -826,10 +729,10 @@ export function Register() {
                         letterSpacing: "-0.02em",
                       }}
                     >
-                      Apply to WingsQuest 2026
+                      Enrol in the Builder Program
                     </p>
                     <p className="ui-caption mt-1">
-                      Applications close 15 August
+                      Rolling admissions · limited seats
                     </p>
                   </div>
 
@@ -912,8 +815,8 @@ export function Register() {
                         </button>
                       )}
                       <p className="ui-caption mt-2">
-                        Your 6-digit confirmation code and all WingsQuest
-                        communications will be sent here.
+                        Your 6-digit confirmation code and every update about
+                        your seat will be sent here.
                       </p>
                     </div>
 
@@ -1004,53 +907,6 @@ export function Register() {
                       </div>
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor={`${ids}-school`} style={fieldLabelStyle}>
-                          School
-                        </label>
-                        <input
-                          id={`${ids}-school`}
-                          ref={fieldRefs.school as React.RefObject<HTMLInputElement>}
-                          type="text"
-                          value={school}
-                          onChange={(e) => {
-                            setSchool(e.target.value);
-                            handleChange("school", e.target.value);
-                          }}
-                          onBlur={() => handleBlur("school")}
-                          placeholder="Enter school name"
-                          className={`ui-input w-full${errors.school ? " ui-input-error" : ""}`}
-                          {...errorProps("school")}
-                        />
-                        {fieldError("school")}
-                      </div>
-                      <div>
-                        <label htmlFor={`${ids}-board`} style={fieldLabelStyle}>
-                          Board
-                        </label>
-                        <select
-                          id={`${ids}-board`}
-                          ref={fieldRefs.board as React.RefObject<HTMLSelectElement>}
-                          value={board}
-                          onChange={(e) => {
-                            setBoard(e.target.value);
-                            handleChange("board", e.target.value);
-                          }}
-                          onBlur={() => handleBlur("board")}
-                          className={`ui-input w-full${errors.board ? " ui-input-error" : ""}`}
-                          {...errorProps("board")}
-                        >
-                          <option value="">Select board</option>
-                          {BOARDS.map((b) => (
-                            <option key={b} value={b}>
-                              {b}
-                            </option>
-                          ))}
-                        </select>
-                        {fieldError("board")}
-                      </div>
-                    </div>
 
                     <div>
                       <label htmlFor={`${ids}-spark`} style={fieldLabelStyle}>
@@ -1083,7 +939,7 @@ export function Register() {
                     disabled={sending}
                     className="ui-button mt-7"
                   >
-                    {sending ? "Sending your code…" : "Enter WingsQuest →"}
+                    {sending ? "Sending your code…" : "Confirm my email →"}
                   </button>
                   {failedMsg ? (
                     <p
