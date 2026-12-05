@@ -78,7 +78,7 @@ Two forms, two different write paths:
 
 - **Demo form**: inserts directly into `demo_requests` via `supabase-js`
   with the publishable key (insert-only RLS policy).
-- **WingsQuest registration**: goes through `api/register.ts` and an
+- **Program enrolment**: goes through `api/register.ts` and an
   email-verification step (next section). There is **no** anon insert
   policy on `registrations`; rows are written only by the function's
   service-role client. The row is created immediately on submit with
@@ -187,7 +187,7 @@ using [Resend](https://resend.com). One-time setup:
      `openssl rand -hex 24`
    - optional: `NOTIFY_EMAIL` (internal recipient, default
      `connect@aiwingschool.com`) and `NOTIFY_FROM` (sender, default
-     `WingsQuest <notifications@aiwingschool.com>`, must be on the
+     `AI Wingschool <notifications@aiwingschool.com>`, must be on the
      verified domain)
 3. **Supabase webhooks**: Dashboard → Integrations → Database
    Webhooks → Create, one per table: `demo_requests` with event
