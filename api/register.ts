@@ -1,4 +1,4 @@
-// Vercel Function: verified registration for WingsQuest (/register).
+// Vercel Function: verified enrolment for the AI Builder Program (/register).
 //
 // The form never writes to Supabase directly. Instead:
 //   { action: "start",  application }  → validates, upserts the row
@@ -17,7 +17,7 @@
 //   SUPABASE_SERVICE_ROLE_KEY            secret key, server-side only
 //   RESEND_API_KEY                       shared with api/notify.ts
 // Optional:
-//   NOTIFY_FROM  sender (default WingsQuest <notifications@aiwingschool.com>)
+//   NOTIFY_FROM  sender (default AI Wingschool <notifications@aiwingschool.com>)
 
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { createHash, randomInt, timingSafeEqual } from "node:crypto";
@@ -118,13 +118,13 @@ function hashesMatch(a: string, b: string): boolean {
 function otpEmailHtml(code: string): string {
   const digits = code.split("").join("&#8202;"); // hair spaces aid legibility
   return (
-    `<div style="display:none;max-height:0;overflow:hidden;">Your WingsQuest code is ${code}. It expires in ${OTP_TTL_MINUTES} minutes.</div>` +
+    `<div style="display:none;max-height:0;overflow:hidden;">Your AI Wingschool code is ${code}. It expires in ${OTP_TTL_MINUTES} minutes.</div>` +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f3ee;margin:0;">` +
     `<tr><td align="center" style="padding:36px 16px;">` +
     `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:480px;background-color:#ffffff;border-radius:16px;">` +
     `<tr><td style="padding:34px 40px 0;font-family:${FONT_STACK};font-size:15px;line-height:1.6;color:#0a0a0a;">` +
-    `<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1335b8;">WingsQuest 2026</p>` +
-    `<p style="margin:14px 0 0;">Here&rsquo;s your code to confirm your email and complete your application:</p>` +
+    `<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1335b8;">AI Builder Program</p>` +
+    `<p style="margin:14px 0 0;">Here&rsquo;s your code to confirm your email and complete your enrolment:</p>` +
     `</td></tr>` +
     `<tr><td style="padding:22px 40px 0;">` +
     `<p style="margin:0;font-family:${FONT_STACK};font-size:38px;font-weight:700;letter-spacing:6px;color:#0a0a0a;">${digits}</p>` +
@@ -140,9 +140,9 @@ function otpEmailHtml(code: string): string {
 
 function otpEmailText(code: string): string {
   return [
-    `Your WingsQuest code: ${code}`,
+    `Your AI Wingschool code: ${code}`,
     "",
-    `Enter it on the application page to confirm your email. It expires in ${OTP_TTL_MINUTES} minutes and replaces any earlier code.`,
+    `Enter it on the enrolment page to confirm your email. It expires in ${OTP_TTL_MINUTES} minutes and replaces any earlier code.`,
     "",
     "Didn't request this? You can safely ignore this email.",
   ].join("\n");
@@ -150,7 +150,7 @@ function otpEmailText(code: string): string {
 
 async function sendOtpEmail(apiKey: string, to: string, code: string) {
   const from =
-    process.env.NOTIFY_FROM || "WingsQuest <notifications@aiwingschool.com>";
+    process.env.NOTIFY_FROM || "AI Wingschool <notifications@aiwingschool.com>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -162,7 +162,7 @@ async function sendOtpEmail(apiKey: string, to: string, code: string) {
       to: [to],
       // Code in the subject: readable from the inbox list / lock-screen
       // notification without even opening the email.
-      subject: `${code} is your WingsQuest code`,
+      subject: `${code} is your AI Wingschool code`,
       html: otpEmailHtml(code),
       text: otpEmailText(code),
       reply_to: CONTACT_EMAIL,

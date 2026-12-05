@@ -9,7 +9,7 @@
 //                            as the x-webhook-secret header
 // Optional:
 //   NOTIFY_EMAIL  internal recipient  (default connect@aiwingschool.com)
-//   NOTIFY_FROM   sender              (default WingsQuest <notifications@aiwingschool.com>)
+//   NOTIFY_FROM   sender              (default AI Wingschool <notifications@aiwingschool.com>)
 //
 // Setup steps live in README.md ("Email notifications").
 
@@ -42,24 +42,24 @@ const FONT_STACK =
 const WHATSAPP_LINK =
   "https://wa.me/917355080850?text=" +
   encodeURIComponent(
-    "Hi Wingschool! I have a question about my WingsQuest 2026 application.",
+    "Hi Wingschool! I have a question about my AI Builder Program enrolment.",
   );
 
 const JOURNEY = [
   {
     number: "01",
-    title: "The Challenge",
-    desc: "Sixty minutes of reasoning, curiosity and builder instinct. This is where every WingsQuest journey begins.",
+    title: "Live classes",
+    desc: "Four weeks of live, hands-on sessions in a small cohort, starting from zero and taught by IIT/IIM graduates.",
   },
   {
     number: "02",
-    title: "The AI Builder Program",
-    desc: "Selected participants turn ideas into something real, guided through an intensive building experience.",
+    title: "Your own AI project",
+    desc: "You pick a problem worth solving and build a real AI project around it, mentored one-on-one, with a hardware kit shipped to your door.",
   },
   {
     number: "03",
     title: "Flagship Expo Day",
-    desc: "The strongest builders present their work live before IIT/IIM mentors and a panel of industry experts.",
+    desc: "You present your project live before IIT/IIM mentors and a panel of industry experts, and collect your certificate on stage.",
   },
 ];
 
@@ -113,7 +113,7 @@ function confirmationHtml(firstName: string): string {
   ).join("");
 
   return (
-    `<div style="display:none;max-height:0;overflow:hidden;">Your WingsQuest 2026 application has been received. Phase One begins 28 August.</div>` +
+    `<div style="display:none;max-height:0;overflow:hidden;">Your AI Builder Program enrolment has been received. We will be in touch with your cohort details.</div>` +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f3ee;margin:0;">` +
     `<tr><td align="center" style="padding:36px 16px;">` +
     // No width attribute on the card: it acts as a min-width in the
@@ -137,7 +137,7 @@ function confirmationHtml(firstName: string): string {
     `</td></tr>` +
     // Chip
     `<tr><td style="padding:38px 44px 0;">` +
-    `<span style="display:inline-block;background-color:#e9edf9;color:${BRAND_BLUE};font-family:${FONT_STACK};font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 14px;border-radius:999px;">Application received</span>` +
+    `<span style="display:inline-block;background-color:#e9edf9;color:${BRAND_BLUE};font-family:${FONT_STACK};font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 14px;border-radius:999px;">Enrolment received</span>` +
     `</td></tr>` +
     // Heading
     `<tr><td style="padding:22px 44px 0;">` +
@@ -145,19 +145,19 @@ function confirmationHtml(firstName: string): string {
     `</td></tr>` +
     // Body copy
     `<tr><td style="padding:18px 44px 0;font-family:${FONT_STACK};font-size:15px;line-height:1.65;color:#3c3c3c;">` +
-    `<p style="margin:0 0 14px;">Your application to <b>WingsQuest 2026</b> has been received.</p>` +
-    `<p style="margin:0;">Your entry confirmation and every official WingsQuest communication will arrive at this address, so keep an eye on it.</p>` +
+    `<p style="margin:0 0 14px;">Your enrolment in the <b>AI Builder Program</b> has been received.</p>` +
+    `<p style="margin:0;">Every update about your seat will arrive at this address, so keep an eye on it.</p>` +
     `</td></tr>` +
     // Journey
     `<tr><td style="padding:34px 44px 0;">` +
-    `<p style="margin:0 0 18px;font-family:${FONT_STACK};font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${BRAND_BLUE};">Your WingsQuest journey</p>` +
+    `<p style="margin:0 0 18px;font-family:${FONT_STACK};font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${BRAND_BLUE};">How the program runs</p>` +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${journeyRows}</table>` +
     `</td></tr>` +
     // Key date panel
     `<tr><td style="padding:6px 44px 0;">` +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>` +
     `<td style="background-color:#eef1fb;border-radius:12px;padding:18px 22px;font-family:${FONT_STACK};font-size:14px;line-height:1.6;color:#0a0a0a;">` +
-    `<b style="color:${BRAND_BLUE};">Phase One begins 28 August.</b> Your entry details and preparation pointers will arrive by email before the challenge.` +
+    `<b style="color:${BRAND_BLUE};">A mentor will reach out shortly.</b> We will confirm your cohort start date, share the joining details and answer anything you want to ask before you begin.` +
     `</td></tr></table>` +
     `</td></tr>` +
     // WhatsApp button
@@ -173,7 +173,7 @@ function confirmationHtml(firstName: string): string {
     `<tr><td style="padding:24px 44px 30px;border-top:1px solid #eceadf;font-family:${FONT_STACK};font-size:12px;line-height:1.7;color:#5a5a5a;">` +
     `<p style="margin:0;"><a href="mailto:${CONTACT_EMAIL}" style="color:${BRAND_BLUE};text-decoration:none;">${CONTACT_EMAIL}</a></p>` +
     `<p style="margin:2px 0 0;color:#5a5a5a;">+91 73550 80850</p>` +
-    `<p style="margin:14px 0 0;color:#6b6b6b;">You&rsquo;re receiving this because this address was used to apply to WingsQuest 2026.</p>` +
+    `<p style="margin:14px 0 0;color:#6b6b6b;">You&rsquo;re receiving this because this address was used to enrol in the AI Builder Program.</p>` +
     `</td></tr>` +
     `</table>` +
     `<!--[if mso]></td></tr></table><![endif]-->` +
@@ -185,19 +185,19 @@ function confirmationText(firstName: string): string {
   return [
     firstName ? `You're in, ${firstName}.` : "You're in.",
     "",
-    "Your application to WingsQuest 2026 has been received. Your entry confirmation and every official WingsQuest communication will arrive at this address.",
+    "Your enrolment in the AI Builder Program has been received. Every update about your seat will arrive at this address.",
     "",
-    "YOUR WINGSQUEST JOURNEY",
+    "HOW THE PROGRAM RUNS",
     ...JOURNEY.map((s) => `${s.number}. ${s.title}: ${s.desc}`),
     "",
-    "Phase One begins 28 August. Your entry details and preparation pointers will arrive by email before the challenge.",
+    "A mentor will reach out shortly to confirm your cohort start date, share the joining details and answer anything you want to ask before you begin.",
     "",
     `Questions? Message us on WhatsApp: https://wa.me/917355080850 or write to ${CONTACT_EMAIL}.`,
     "",
     CONTACT_EMAIL,
     "+91 73550 80850",
     "",
-    "You're receiving this because this address was used to apply to WingsQuest 2026.",
+    "You're receiving this because this address was used to enrol in the AI Builder Program.",
   ].join("\n");
 }
 
@@ -206,15 +206,13 @@ function buildEmails(table: string, record: Record<string, unknown>, notifyEmail
     const student = String(record.student ?? "");
     const internal: Email = {
       to: notifyEmail,
-      subject: `New WingsQuest application: ${student} (Class ${record.grade}, ${record.city})`,
+      subject: `New Builder Program enrolment: ${student} (Class ${record.grade}, ${record.city})`,
       replyTo: String(record.email ?? "") || undefined,
       html: wrap(
-        `<p><b>New WingsQuest 2026 application</b></p><table>` +
+        `<p><b>New AI Builder Program enrolment</b></p><table>` +
           detailRows(record, [
             ["Student", "student"],
             ["Class", "grade"],
-            ["School", "school"],
-            ["Board", "board"],
             ["City", "city"],
             ["Email", "email"],
             ["Phone", "phone"],
@@ -227,7 +225,7 @@ function buildEmails(table: string, record: Record<string, unknown>, notifyEmail
     const firstName = student.trim().split(" ")[0] ?? "";
     const confirmation: Email = {
       to: applicantEmail,
-      subject: "Your WingsQuest 2026 application is in",
+      subject: "Your AI Builder Program enrolment is in",
       replyTo: CONTACT_EMAIL,
       html: confirmationHtml(firstName),
       text: confirmationText(firstName),
@@ -328,7 +326,7 @@ export async function POST(request: Request) {
   }
 
   const notifyEmail = process.env.NOTIFY_EMAIL || CONTACT_EMAIL;
-  const from = process.env.NOTIFY_FROM || "WingsQuest <notifications@aiwingschool.com>";
+  const from = process.env.NOTIFY_FROM || "AI Wingschool <notifications@aiwingschool.com>";
   const emails = buildEmails(payload.table, payload.record, notifyEmail);
   if (emails.length === 0) {
     return Response.json({ ignored: true });
