@@ -6,13 +6,12 @@ import { WHATSAPP_URL } from "../lib/contact";
 type NavItem = { label: string; href: string };
 
 const defaultLinks: NavItem[] = [
+  { label: "Free labs", href: "/labs" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "WingsQuest 2026", href: "/#wingsquest" },
-  { label: "Labs", href: "/labs" },
   { label: "FAQ", href: "/#faq" },
 ];
 
-const defaultCta: NavItem = { label: "Register", href: "/register" };
+const defaultCta: NavItem = { label: "Enrol", href: "/register" };
 
 function NavAnchor({
   href,

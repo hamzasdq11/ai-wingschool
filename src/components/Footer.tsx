@@ -9,10 +9,10 @@ import {
 } from "../lib/contact";
 
 const programLinks = [
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Pricing", href: "/#faq" },
-  { label: "WingsQuest 2026", href: "/#wingsquest" },
   { label: "Free coding labs", href: "/labs" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Enrol", href: "/register" },
+  { label: "Pricing", href: "/#faq" },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -102,14 +102,18 @@ export function Footer() {
           className="mt-16 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
           style={{ borderColor: "rgba(255,255,255,0.12)" }}
         >
+          {/* The prerendered HTML carries the build year; the client renders
+              the real one. They only differ across a New Year boundary before
+              the next deploy, so the mismatch is expected and suppressed. */}
           <span
+            suppressHydrationWarning
             style={{
               fontFamily: "var(--font-body)",
               fontSize: "0.78rem",
               color: "rgba(255,255,255,0.55)",
             }}
           >
-            © 2026 AI Wingschool. All rights reserved.
+            {`© ${new Date().getFullYear()} AI Wingschool. All rights reserved.`}
           </span>
           <div className="flex gap-6">
             {legalLinks.map((link) => (
