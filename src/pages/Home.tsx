@@ -7,9 +7,7 @@ import { Footer } from "../components/Footer";
 import { StickyMobileCTA } from "../components/StickyMobileCTA";
 import { Divider } from "../components/Divider";
 import { LabsTeaser } from "../components/LabsTeaser";
-import { ProgramArc } from "../components/schools/ProgramArc";
 import { HowAIWorks } from "../components/schools/HowAIWorks";
-import { EnrolCTA } from "../components/schools/EnrolCTA";
 import { PAGE_META, usePageMeta } from "../lib/seo";
 
 export function Home() {
@@ -26,10 +24,7 @@ export function Home() {
         <Divider />
         <LabsTeaser />
         <Divider />
-        <ProgramArc />
-        <Divider />
         <HowAIWorks />
-        <EnrolCTA />
         <Divider />
         <FAQ />
       </main>

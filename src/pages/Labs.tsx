@@ -135,7 +135,7 @@ export function Labs() {
 
         <p className="section-body mt-12 max-w-2xl text-[0.92rem]">
           Want the full journey? These labs are a taste of the{" "}
-          <Link to="/#how-it-works" className="text-[#1335b8]">AI Builder Program</Link>, where students go on to train and
+          <Link to="/register" className="text-[#1335b8]">AI Builder Program</Link>, where students go on to train and
           ship real AI projects with mentors from IIT and IIM.
         </p>
       </main>

@@ -148,8 +148,10 @@
       }
     </script>
 
-    <!-- Structured data: AI Builder Program course (home + register) -->
-    <script type="application/ld+json" data-routes="/ /register">
+    <!-- Structured data: AI Builder Program course (register only; the home
+         page no longer describes the program, and structured data has to
+         match what is actually on the page) -->
+    <script type="application/ld+json" data-routes="/register">
       {
         "@context": "https://schema.org",
         "@type": "Course",

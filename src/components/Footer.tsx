@@ -10,7 +10,6 @@ import {
 
 const programLinks = [
   { label: "Free coding labs", href: "/labs" },
-  { label: "How it works", href: "/#how-it-works" },
   { label: "Enrol", href: "/register" },
   { label: "Pricing", href: "/#faq" },
   { label: "FAQ", href: "/#faq" },

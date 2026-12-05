@@ -7,7 +7,6 @@ type NavItem = { label: string; href: string };
 
 const defaultLinks: NavItem[] = [
   { label: "Free labs", href: "/labs" },
-  { label: "How it works", href: "/#how-it-works" },
   { label: "FAQ", href: "/#faq" },
 ];
 
