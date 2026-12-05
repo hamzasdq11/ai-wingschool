@@ -59,7 +59,7 @@ export function StickyMobileCTA() {
           color: "rgba(15,15,15,0.55)",
         }}
       >
-        Applications close 15 August · Limited seats per cohort
+        Free labs · Limited seats per cohort
       </div>
     </div>
   );

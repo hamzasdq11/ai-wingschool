@@ -4,6 +4,8 @@
 
 User-agent: *
 Allow: /
+# Direct-send sales document; not part of the public site.
+Disallow: /school-proposal.html
 
 # Search engines
 User-agent: Googlebot
