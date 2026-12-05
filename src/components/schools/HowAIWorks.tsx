@@ -3,64 +3,32 @@ import { useState } from "react";
 import { NeuralZoom } from "./NeuralZoom";
 import { Reveal } from "../Reveal";
 
-const measures = [
-  {
-    tag: "Logic & patterns",
-    name: "Reasoning",
-    desc: "Structured thinking under time: sequences, deduction, and pattern-spotting. The stuff that predicts how fast you learn new tools.",
-  },
-  {
-    tag: "Problem framing",
-    name: "Curiosity",
-    desc: "How you attack a problem you've never seen before, the single best early signal of builder potential.",
-  },
-  {
-    tag: "The unknown",
-    name: "Builder instinct",
-    desc: "Given something unfamiliar, do you freeze or start taking it apart? We're looking for the second kind.",
-  },
-];
-
 const options = [-2, 0, 2, 10];
 const correctAnswer = 2;
 
-export function InsideChallenge() {
+export function HowAIWorks() {
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
   const gotIt = picked === correctAnswer;
 
   return (
-    <section id="challenge" className="section-shell relative z-10">
+    <section id="how-ai-works" className="section-shell relative z-10">
       <Reveal className="section-copy">
-        <p className="section-kicker mb-4">Inside the Challenge · Phase 1</p>
+        <p className="section-kicker mb-4">What we actually teach</p>
         <h2 className="section-heading mb-6">
-          One hour. Here&apos;s exactly <em>what&apos;s in it.</em>
+          AI is not magic. It&apos;s <em>maths you can do.</em>
         </h2>
         <p className="section-body mb-14">
-          No prep, no coding, no textbooks. A one-hour online challenge you
-          take from home, testing the three signals that predict a builder,
-          calibrated for your grade, Class 6–10.
+          Most students are told AI is too advanced to understand. It
+          isn&apos;t. Underneath every model everyone is talking about is
+          arithmetic a Class 6 student can follow &mdash; and once you&apos;ve
+          seen it, you can start building with it.
         </p>
-      </Reveal>
-
-      <Reveal delay={80}>
-        <p className="ui-label mb-5" style={{ color: "#1335b8" }}>
-          What it measures
-        </p>
-        <div className="grid gap-5 md:grid-cols-3">
-          {measures.map((m) => (
-            <div key={m.name} className="ui-card rounded-[1.75rem] p-6">
-              <p className="ui-label mb-4">{m.tag}</p>
-              <h3 className="ui-h3">{m.name}</h3>
-              <p className="ui-body-sm mt-3">{m.desc}</p>
-            </div>
-          ))}
-        </div>
       </Reveal>
 
       <Reveal
         delay={120}
-        className="mt-8 overflow-hidden rounded-[1.75rem] px-7 py-8 sm:px-10 sm:py-10"
+        className="overflow-hidden rounded-[1.75rem] px-7 py-8 sm:px-10 sm:py-10"
         style={{ background: "#05081C" }}
       >
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
@@ -76,7 +44,7 @@ export function InsideChallenge() {
                 color: "rgba(255,255,255,0.55)",
               }}
             >
-              Sample question · Run a real neuron
+              Try it · Run a real neuron
             </p>
             <h3
               style={{

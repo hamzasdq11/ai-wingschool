@@ -714,7 +714,7 @@ export function NeuralZoom() {
 
               <div className="flex flex-col gap-4 lg:items-end">
                 <Link
-                  to="/register"
+                  to="/labs"
                   className="inline-flex items-center justify-center gap-2 self-start rounded-full px-7 py-4 no-underline transition-transform hover:-translate-y-px lg:self-end"
                   style={{
                     background: "#ffffff",
@@ -725,7 +725,7 @@ export function NeuralZoom() {
                     boxShadow: "0 10px 24px rgba(5, 8, 28, 0.25)",
                   }}
                 >
-                  Register before 15 Aug →
+                  Explore the free labs →
                 </Link>
                 <p
                   className="lg:text-right"
@@ -736,7 +736,7 @@ export function NeuralZoom() {
                     color: "rgba(255,255,255,0.5)",
                   }}
                 >
-                  The real Challenge has 30 more where that came from.
+                  Three free labs let you build with this yourself.
                   {!reduced && (
                     <>
                       {" "}

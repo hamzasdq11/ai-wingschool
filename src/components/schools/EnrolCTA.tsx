@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Reveal } from "../Reveal";
 
-export function ChallengeCTA() {
+export function EnrolCTA() {
   return (
     <section id="register" className="section-shell relative z-10">
       <Reveal
@@ -21,21 +21,6 @@ export function ChallengeCTA() {
               "radial-gradient(ellipse 62% 46% at 50% 28%, rgba(151,178,255,0.30), transparent 72%)",
           }}
         />
-
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 -bottom-6 select-none text-center leading-none"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(5rem, 14vw, 12rem)",
-            fontWeight: 300,
-            letterSpacing: "-0.04em",
-            color: "transparent",
-            WebkitTextStroke: "1.5px rgba(255,255,255,0.09)",
-          }}
-        >
-          2026
-        </span>
 
         <div className="relative">
           <span
@@ -62,7 +47,7 @@ export function ChallengeCTA() {
                 style={{ background: "#ffffff" }}
               />
             </span>
-            WingsQuest 2026 · Class 6–10
+            AI Builder Program · Class 6–10
           </span>
 
           <h2
@@ -76,14 +61,14 @@ export function ChallengeCTA() {
               textShadow: "0 2px 24px rgba(5, 8, 28, 0.35)",
             }}
           >
-            <span className="sm:block">One challenge. Three phases.</span>{" "}
+            <span className="sm:block">Build something real.</span>{" "}
             <span className="sm:block">
-              Built to find exceptional{" "}
+              Then put it in front of{" "}
               <em
                 className="display-script whitespace-nowrap"
                 style={{ color: "rgba(255,255,255,0.95)" }}
               >
-                young thinkers.
+                a real audience.
               </em>
             </span>
           </h2>
@@ -101,7 +86,7 @@ export function ChallengeCTA() {
                   "0 18px 40px rgba(5, 8, 28, 0.35), 0 0 0 8px rgba(255,255,255,0.10)",
               }}
             >
-              Apply to WingsQuest 2026
+              Enrol in the Builder Program
               <span
                 aria-hidden
                 className="transition-transform duration-200 group-hover:translate-x-1"
@@ -120,7 +105,7 @@ export function ChallengeCTA() {
               color: "rgba(255,255,255,0.7)",
             }}
           >
-            <span>Applications close 15 August</span>
+            <span>Rolling admissions · Limited seats per cohort</span>
           </p>
         </div>
       </Reveal>

@@ -6,10 +6,10 @@ import { FAQ } from "../components/FAQ";
 import { Footer } from "../components/Footer";
 import { StickyMobileCTA } from "../components/StickyMobileCTA";
 import { Divider } from "../components/Divider";
-import { SchoolsHero } from "../components/schools/SchoolsHero";
-import { FourPhases } from "../components/schools/FourPhases";
-import { InsideChallenge } from "../components/schools/InsideChallenge";
-import { ChallengeCTA } from "../components/schools/ChallengeCTA";
+import { LabsTeaser } from "../components/LabsTeaser";
+import { ProgramArc } from "../components/schools/ProgramArc";
+import { HowAIWorks } from "../components/schools/HowAIWorks";
+import { EnrolCTA } from "../components/schools/EnrolCTA";
 import { PAGE_META, usePageMeta } from "../lib/seo";
 
 export function Home() {
@@ -24,12 +24,12 @@ export function Home() {
         <Problem />
         <WangQuote />
         <Divider />
-        <SchoolsHero />
+        <LabsTeaser />
         <Divider />
-        <FourPhases />
+        <ProgramArc />
         <Divider />
-        <InsideChallenge />
-        <ChallengeCTA />
+        <HowAIWorks />
+        <EnrolCTA />
         <Divider />
         <FAQ />
       </main>

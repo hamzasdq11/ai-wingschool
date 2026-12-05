@@ -12,21 +12,21 @@ const phases: Phase[] = [
     number: "01",
     title: (
       <>
-        The <em className="display-script">Challenge.</em>
+        Live <em className="display-script">classes.</em>
       </>
     ),
-    desc: "A one-hour online aptitude challenge for Class 6–10. It can't be crammed and needs no coding. It measures how you think.",
-    highlight: "Online · Challenge Day 28 Aug",
+    desc: "Four weeks of live, hands-on sessions in a small cohort. You start from zero and learn how modern AI actually works, from the maths inside a neuron to the models everyone is talking about.",
+    highlight: "Taught by IIT/IIM grads",
   },
   {
     number: "02",
     title: (
       <>
-        The AI Builder <em className="display-script">Program.</em>
+        Your own <em className="display-script">AI project.</em>
       </>
     ),
-    desc: "Admission is earned on your Challenge score alone. Clear the cutoff and it's four weeks of live, hands-on classes. You learn how modern AI actually works, then build a real AI project of your own.",
-    highlight: "Taught by IIT/IIM grads",
+    desc: "You pick a problem worth solving and build a real AI project around it, mentored one-on-one. A hardware kit of Arduino, sensors and robotics ships to your door to build with.",
+    highlight: "Hardware included",
   },
   {
     number: "03",
@@ -35,35 +35,41 @@ const phases: Phase[] = [
         Flagship <em className="display-script">Expo Day.</em>
       </>
     ),
-    desc: "You present your project to a panel of industry experts and IIT/IIM alumni. Finish, and you collect your project-completion certificate on stage.",
+    desc: "You present your project to a panel of industry experts and IIT/IIM alumni. Every student gets the stage, and finishers collect a project-completion certificate on it.",
     highlight: "Industry + IIT/IIM panel",
   },
 ];
 
-const rewards = [
+const outcomes = [
   {
-    value: "Everyone",
-    label: "An official scorecard with your All-India percentile.",
+    value: "Small cohorts",
+    label: "Limited seats by design, so every student gets mentor time.",
   },
-  { value: "Top 20%", label: "25% scholarship on the Builder Program." },
-  { value: "Top 10%", label: "50% scholarship on the Builder Program." },
   {
-    value: "Qualifiers",
-    label: "A Builder seat, a real AI project, and the Expo Day stage.",
+    value: "Real project",
+    label: "Not a worksheet. Something you built, that runs, that is yours.",
+  },
+  {
+    value: "On stage",
+    label: "Every student presents at Flagship Expo Day, not just the top few.",
+  },
+  {
+    value: "Certificate",
+    label: "A project-completion certificate, presented on the Expo Day stage.",
   },
 ];
 
-export function FourPhases() {
+export function ProgramArc() {
   return (
     <section id="how-it-works" className="section-shell relative z-10">
       <Reveal className="section-copy">
-        <p className="section-kicker mb-4">WingsQuest 2026 · How it works</p>
+        <p className="section-kicker mb-4">The AI Builder Program · How it works</p>
         <h2 className="section-heading mb-6">
-          One challenge. Three phases. <em>One stage.</em>
+          Three phases. <em>One stage.</em>
         </h2>
         <p className="section-body mb-14">
-          From a one-hour online challenge to your project on a public stage,
-          this is the whole arc.
+          From your first live class to your own project in front of a real
+          audience, this is the whole arc.
         </p>
       </Reveal>
 
@@ -141,10 +147,10 @@ export function FourPhases() {
             color: "rgba(255,255,255,0.55)",
           }}
         >
-          What your score earns · Ranked on merit
+          What every student walks out with
         </p>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {rewards.map((item) => (
+          {outcomes.map((item) => (
             <div key={item.value}>
               <p
                 style={{
