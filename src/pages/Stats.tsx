@@ -239,7 +239,7 @@ export function Stats() {
     return (
       <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6">
         <p className="ui-label mb-3" style={{ color: BRAND }}>
-          WingsQuest · Internal
+          AI Wingschool · Internal
         </p>
         <h1
           style={{
@@ -295,7 +295,7 @@ export function Stats() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="ui-label mb-2" style={{ color: BRAND }}>
-            WingsQuest · Internal
+            AI Wingschool · Internal
           </p>
           <h1
             style={{
