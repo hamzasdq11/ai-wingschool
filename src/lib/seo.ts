@@ -16,25 +16,25 @@ export const PAGE_META = {
     path: "/",
     title: "AI Wingschool: Teenagers Learning to Think and Build with AI",
     description:
-      "WingsQuest 2026: India's AI aptitude challenge for Classes 6–10. A free one-hour online test, then a live AI Builder Program mentored by IIT & IIM graduates.",
+      "Free block-coding labs for Classes 6–10, plus a live AI Builder Program where students build a real AI project and present it on stage. Mentored by IIT & IIM graduates.",
   },
   register: {
     path: "/register",
-    title: "Apply: WingsQuest 2026 AI Challenge, Classes 6–10 | AI Wingschool",
+    title: "Enrol: AI Builder Program, Classes 6–10 | AI Wingschool",
     description:
-      "Register for WingsQuest 2026, the free AI aptitude challenge for Classes 6–10. Applications close 15 August; Challenge Day is 28 August. No coding needed.",
+      "Enrol in the AI Builder Program: four weeks of live, hands-on classes for Classes 6–10, a real AI project of your own, and Flagship Expo Day. No coding needed to start.",
   },
   privacy: {
     path: "/privacy",
     title: "Privacy Policy | AI Wingschool",
     description:
-      "How AI Wingschool collects, uses, and protects the information families share through WingsQuest 2026 applications and mentor-call bookings.",
+      "How AI Wingschool collects, uses, and protects the information families share through AI Builder Program enrolments and mentor-call bookings.",
   },
   terms: {
     path: "/terms",
     title: "Terms of Use | AI Wingschool",
     description:
-      "The terms that govern use of aiwingschool.com and participation in WingsQuest 2026 and the AI Builder Program.",
+      "The terms that govern use of aiwingschool.com, the free coding labs, and participation in the AI Builder Program.",
   },
   labs: {
     path: "/labs",
@@ -67,7 +67,7 @@ export const PAGE_META = {
   // its routes explicitly) and never indexed.
   stats: {
     path: "/stats",
-    title: "Registrations (internal) | WingsQuest",
+    title: "Registrations (internal) | AI Wingschool",
     description: "Internal registration counter.",
     noindex: true,
   },

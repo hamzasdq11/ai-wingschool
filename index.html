@@ -11,7 +11,7 @@
     <title>AI Wingschool: Teenagers Learning to Think and Build with AI</title>
     <meta
       name="description"
-      content="WingsQuest 2026: India's AI aptitude challenge for Classes 6–10. A free one-hour online test, then a live AI Builder Program mentored by IIT & IIM graduates."
+      content="Free block-coding labs for Classes 6–10, plus a live AI Builder Program where students build a real AI project and present it on stage. Mentored by IIT & IIM graduates."
     />
     <link rel="canonical" href="https://www.aiwingschool.com/" />
     <meta
@@ -31,7 +31,7 @@
     />
     <meta
       property="og:description"
-      content="WingsQuest 2026: India's AI aptitude challenge for Classes 6–10. A free one-hour online test, then a live AI Builder Program mentored by IIT & IIM graduates."
+      content="Free block-coding labs for Classes 6–10, plus a live AI Builder Program where students build a real AI project and present it on stage. Mentored by IIT & IIM graduates."
     />
     <meta property="og:image" content="https://www.aiwingschool.com/og.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -49,7 +49,7 @@
     />
     <meta
       name="twitter:description"
-      content="WingsQuest 2026: India's AI aptitude challenge for Classes 6–10. A free one-hour online test, then a live AI Builder Program mentored by IIT & IIM graduates."
+      content="Free block-coding labs for Classes 6–10, plus a live AI Builder Program where students build a real AI project and present it on stage. Mentored by IIT & IIM graduates."
     />
     <meta name="twitter:image" content="https://www.aiwingschool.com/og.jpg" />
 
@@ -79,7 +79,7 @@
         "alternateName": "Wingschool",
         "url": "https://www.aiwingschool.com/",
         "logo": "https://www.aiwingschool.com/email/logo-blue.png",
-        "description": "AI Wingschool teaches teenagers in India, Classes 6 to 10, to think and build with AI. Its flagship WingsQuest 2026 pairs a free online aptitude challenge with a live, project-based AI Builder Program mentored by IIT and IIM graduates.",
+        "description": "AI Wingschool teaches teenagers in India, Classes 6 to 10, to think and build with AI. It offers free block-coding labs alongside a live, project-based AI Builder Program mentored by IIT and IIM graduates.",
         "email": "connect@aiwingschool.com",
         "telephone": "+91-7355080850",
         "areaServed": { "@type": "Country", "name": "India" },
@@ -110,31 +110,35 @@
       }
     </script>
 
-    <!-- Structured data: WingsQuest challenge event (home + register) -->
-    <script type="application/ld+json" data-routes="/ /register">
+    <!-- Structured data: free coding labs (home + labs) -->
+    <script type="application/ld+json" data-routes="/ /labs">
       {
         "@context": "https://schema.org",
-        "@type": "EducationEvent",
-        "name": "WingsQuest 2026",
-        "description": "A free one-hour online aptitude challenge for students of Classes 6–10 across India. No coding required. It tests reasoning, curiosity, and builder instinct, calibrated by grade. Every participant receives a certificate and an All-India percentile scorecard; top scorers earn seats and merit scholarships in the AI Builder Program.",
-        "startDate": "2026-08-28",
-        "endDate": "2026-08-28",
-        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "location": {
-          "@type": "VirtualLocation",
-          "url": "https://www.aiwingschool.com/register"
-        },
-        "image": "https://www.aiwingschool.com/og.jpg",
-        "organizer": { "@id": "https://www.aiwingschool.com/#organization" },
+        "@type": "Course",
+        "name": "AI Wingschool Labs",
+        "description": "Three free, hands-on block-coding labs for students of Classes 6–10: guide a paper plane with loops and conditionals, draw with code, and build a spam filter to see how AI models learn. No sign-up, no installs, nothing to pay.",
+        "url": "https://www.aiwingschool.com/labs",
+        "provider": { "@id": "https://www.aiwingschool.com/#organization" },
+        "educationalLevel": "Classes 6–10",
+        "inLanguage": "en-IN",
         "isAccessibleForFree": true,
+        "teaches": [
+          "Sequences, loops, and conditionals",
+          "Debugging a program you wrote",
+          "How a classifier learns from training data"
+        ],
         "offers": {
           "@type": "Offer",
-          "url": "https://www.aiwingschool.com/register",
+          "url": "https://www.aiwingschool.com/labs",
           "price": "0",
           "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock",
-          "validThrough": "2026-08-15"
+          "category": "Free",
+          "availability": "https://schema.org/InStock"
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "Online",
+          "courseWorkload": "PT30M"
         },
         "audience": {
           "@type": "EducationalAudience",
@@ -150,7 +154,7 @@
         "@context": "https://schema.org",
         "@type": "Course",
         "name": "AI Builder Program",
-        "description": "A four-week live online program where students of Classes 6–10 learn how modern AI actually works and build a real AI project of their own, mentored by graduates of IIT Madras, IIT Ropar, IIM Bangalore, and IIM Ranchi. A hardware kit of Arduino, sensors, and robotics is shipped to each student. The program ends with a stage presentation at Flagship Expo Day before a panel of industry experts and IIT/IIM alumni. Admission is decided purely by WingsQuest Challenge score; the top 10–20% of scorers earn 25–50% merit scholarships.",
+        "description": "A four-week live online program where students of Classes 6–10 learn how modern AI actually works and build a real AI project of their own, mentored by graduates of IIT Madras, IIT Ropar, IIM Bangalore, and IIM Ranchi. A hardware kit of Arduino, sensors, and robotics is shipped to each student. The program ends with a stage presentation at Flagship Expo Day before a panel of industry experts and IIT/IIM alumni. Admissions are rolling, with limited seats per cohort.",
         "provider": { "@id": "https://www.aiwingschool.com/#organization" },
         "educationalLevel": "Classes 6–10",
         "inLanguage": "en-IN",
@@ -184,7 +188,7 @@
             "name": "Do I need to know coding?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The WingsQuest Challenge tests reasoning and curiosity, not programming; there's no code in it. And the AI Builder Program starts from zero. Technical confidence grows by making things, not by intimidation."
+              "text": "No. The free labs are drag-and-drop blocks, so there's no typing and nothing to install. The AI Builder Program starts from zero too. Technical confidence grows by making things, not by intimidation."
             }
           },
           {
@@ -192,7 +196,7 @@
             "name": "How much does it cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "There is no fee to sit the Challenge. Admission to the AI Builder Program is decided purely on your score. The Builder Program itself is a paid program, with 25–50% merit scholarships for the top 10–20% of scorers; the fee is shared directly with parents before anything is due."
+              "text": "The coding labs are free and always will be, with no sign-up. The AI Builder Program is a paid program; the fee and the available scholarships are shared directly with parents on the mentor call, before anything is due."
             }
           },
           {
@@ -200,15 +204,15 @@
             "name": "Will this clash with school and tuitions?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The Challenge is one hour, online, from home. Challenge Day is 28 August. The Builder Program is four weeks of live online sessions designed to fit around school life."
+              "text": "The labs take about ten minutes each and you can open them whenever you like. The Builder Program is four weeks of live online sessions, scheduled to fit around school and tuitions."
             }
           },
           {
             "@type": "Question",
-            "name": "What if I don't clear the cutoff?",
+            "name": "Can we try it before we pay for anything?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You still keep your participation certificate and your private score band, and you'll know exactly where you stand. The skills WingsQuest tests are buildable, and the Challenge will run again."
+              "text": "Yes, and we'd rather you did. Start with the three free labs: they're the real thing, not a demo. If your child enjoys them, book a 20-minute call with a mentor and we'll talk through whether the Builder Program is a fit."
             }
           },
           {
@@ -224,7 +228,7 @@
             "name": "What does a student walk away with?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every participant gets a WingsQuest 2026 certificate. Qualifiers who finish the Builder Program add a real AI project they built themselves and a project-completion certificate, presented on stage at Flagship Expo Day."
+              "text": "A real AI project they built themselves, the experience of presenting it on stage at Flagship Expo Day before industry experts and IIT/IIM alumni, and a project-completion certificate collected on that stage."
             }
           }
         ]

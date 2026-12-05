@@ -6,19 +6,19 @@ import { WHATSAPP_URL } from "../lib/contact";
 const faqs = [
   {
     q: "Do I need to know coding?",
-    a: "No. The WingsQuest Challenge tests reasoning and curiosity, not programming; there's no code in it. And the AI Builder Program starts from zero. Technical confidence grows by making things, not by intimidation.",
+    a: "No. The free labs are drag-and-drop blocks, so there's no typing and nothing to install. The AI Builder Program starts from zero too. Technical confidence grows by making things, not by intimidation.",
   },
   {
     q: "How much does it cost?",
-    a: "There is no fee to sit the Challenge. Admission to the AI Builder Program is decided purely on your score. The Builder Program itself is a paid program, with 25–50% merit scholarships for the top 10–20% of scorers; the fee is shared directly with parents before anything is due.",
+    a: "The coding labs are free and always will be, with no sign-up. The AI Builder Program is a paid program; the fee and the available scholarships are shared directly with parents on the mentor call, before anything is due.",
   },
   {
     q: "Will this clash with school and tuitions?",
-    a: "The Challenge is one hour, online, from home. Challenge Day is 28 August. The Builder Program is four weeks of live online sessions designed to fit around school life.",
+    a: "The labs take about ten minutes each and you can open them whenever you like. The Builder Program is four weeks of live online sessions, scheduled to fit around school and tuitions.",
   },
   {
-    q: "What if I don't clear the cutoff?",
-    a: "You still keep your participation certificate and your private score band, and you'll know exactly where you stand. The skills WingsQuest tests are buildable, and the Challenge will run again.",
+    q: "Can we try it before we pay for anything?",
+    a: "Yes, and we'd rather you did. Start with the three free labs: they're the real thing, not a demo. If your child enjoys them, book a 20-minute call with a mentor and we'll talk through whether the Builder Program is a fit.",
   },
   {
     q: "Who actually teaches?",
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "What does a student walk away with?",
-    a: "Every participant gets a WingsQuest 2026 certificate. Qualifiers who finish the Builder Program add a real AI project they built themselves and a project-completion certificate, presented on stage at Flagship Expo Day.",
+    a: "A real AI project they built themselves, the experience of presenting it on stage at Flagship Expo Day before industry experts and IIT/IIM alumni, and a project-completion certificate collected on that stage.",
   },
 ];
 
