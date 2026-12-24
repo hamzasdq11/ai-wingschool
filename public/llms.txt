@@ -1,47 +1,52 @@
 # AI Wingschool
 
-> AI Wingschool teaches teenagers in India, Classes 6 to 10, to think and build with AI. It offers three free block-coding labs anyone can open in a browser, and a paid four-week live AI Builder Program mentored by IIT and IIM graduates, ending with each student presenting a real AI project on stage at Flagship Expo Day.
+> AI Wingschool teaches students in India, Classes 6 to 12, to understand AI by building it. It offers four free browser labs, a live online AI Builder Weekend (₹999), a four-week live AI Builder Program (₹4,999), and AI sessions for school teachers and students.
 
 Site: https://www.aiwingschool.com
 Contact: connect@aiwingschool.com · +91 7355080850 (phone and WhatsApp)
 
 ## What AI Wingschool is
 
-- A live, project-based AI education program built in India, for Indian school students in Classes 6–10.
-- Designed and taught by graduates of IIT Madras, IIT Ropar, IIM Bangalore, and IIM Ranchi, most with industry experience at AI-first startups.
-- Students go beyond using AI tools: they learn how modern AI actually works (down to running a single neuron) and build real projects with it.
-- Hardware is included in the Builder Program: an Arduino, sensors, and robotics kit is shipped to each enrolled student's door.
+- Live, project-based AI education for Indian school students, taught in English and Hindi.
+- Led by a founder who studies at IIM Ranchi and is doing a data science diploma at IIT Madras, with a team of student mentors. More than 100 school students taught since 2025.
+- Students train their own models from examples, test them, and publish them as apps. They don't use open-ended chatbots, and the free labs need no account.
+- An independent company, not affiliated with or endorsed by CBSE.
 
-## Free coding labs
+## AI Builder Weekend
 
-Three hands-on block-coding labs, free, with no sign-up, no installs and no account. They run entirely in the browser and are the recommended starting point.
+Two live online mornings, Saturday and Sunday, 11:00 am to 1:30 pm IST, for Classes 6 to 12. On Saturday each student picks a problem, collects examples and trains a first model. On Sunday they fix its mistakes, turn it into an app and show it to their family.
 
-1. **Flight Path** (`/labs/flight-path`): guide a paper plane to the airport with drag-and-drop code. Six puzzles covering sequences, loops and conditionals.
-2. **Sky Sketch** (`/labs/sky-sketch`): program a pen to draw squares, stars and flowers, and learn the geometry of turns.
-3. **Spam Filter** (`/labs/spam-filter`): write rules that sort spam from safe messages, then test them on unseen data to see how AI models learn and generalise.
+- Price: ₹999 per child, or ₹799 each when two or more children book together.
+- Dates in 2027: 2 and 3 January, 9 and 10 January, 16 and 17 January, 23 and 24 January, 30 and 31 January. Thirty seats each.
+- Refunds: full refund before the weekend starts, or if the family says on Saturday evening that it isn't right for their child.
+- Needs: a laptop, tablet or phone with Chrome. No coding experience.
 
-## How the AI Builder Program works
+## For schools
 
-1. **Live classes**: four weeks of live, hands-on online sessions in a small cohort. Students start from zero and learn how modern AI actually works, from the arithmetic inside a single neuron upward.
-2. **Your own AI project**: each student picks a problem worth solving and builds a real AI project around it, mentored one-on-one. An Arduino, sensors and robotics kit ships to their door.
-3. **Flagship Expo Day**: every finishing student presents their project on a public stage to a panel of industry experts and IIT/IIM alumni, and collects a project-completion certificate.
+- **Teacher session**, ₹9,999 per school: three hours, live online, up to 60 teachers. Every teacher trains and breaks a model, and leaves with six lesson plans for Classes 6, 7 and 8 that follow CBSE's Computational Thinking and AI curriculum.
+- **AI Build Day**, ₹24,999 for up to 60 students of Classes 6 to 9, then ₹399 per extra student. Half a day in the school's computer lab: in person in Kanpur, Lucknow and Ranchi, live online elsewhere.
+- **Both**: ₹29,999.
 
-Admissions are rolling, with limited seats per cohort. The program is paid; the fee and available scholarships are shared directly with parents on a mentor call, before anything is due.
+## AI Builder Program
 
-## Frequently asked questions
+Four weekends of live online classes for Classes 6 to 10, from Saturday 6 February 2027. Each student builds one bigger project with a mentor and presents it at an online showcase for families. ₹4,999; the ₹999 weekend fee is taken off for students who have done a weekend.
 
-- **Do students need to know coding?** No. The free labs are drag-and-drop blocks with no typing, and the Builder Program starts from zero.
-- **How much does it cost?** The coding labs are free and always will be. The Builder Program is paid; the fee and scholarships are discussed with parents on the mentor call.
-- **Does it clash with school?** The labs take about ten minutes each, whenever you like. The Builder Program is four weeks of live online sessions scheduled around school and tuitions.
-- **Can we try before paying?** Yes. The three free labs are the real thing, not a demo. After that, parents can book a 20-minute call with a mentor.
+## Free labs
+
+Free, with no sign-up, no installs and no account. Everything runs in the browser and stays on the student's device.
+
+1. **Model Studio** (`/labs/studio`): teach a machine with your own text or drawings, see why it answers the way it does, and publish it as an app with its own link.
+2. **Flight Path** (`/labs/flight-path`): guide a paper plane to the airport with drag-and-drop code. Six puzzles covering sequences, loops and conditionals.
+3. **Sky Sketch** (`/labs/sky-sketch`): program a pen to draw squares, stars and flowers, and learn the geometry of turns.
+4. **Spam Filter** (`/labs/spam-filter`): write rules that sort spam from safe messages, then test them on unseen data.
 
 ## Pages
 
-- [Home](https://www.aiwingschool.com/): why AI fluency matters for teenagers, the free labs, how the AI Builder Program works, what AI actually is under the hood, and FAQs.
-- [Free Labs](https://www.aiwingschool.com/labs): the three free block-coding labs for Classes 6–10.
-- [Flight Path](https://www.aiwingschool.com/labs/flight-path): block-coding puzzles on sequences, loops and conditionals.
-- [Sky Sketch](https://www.aiwingschool.com/labs/sky-sketch): drawing with code and the geometry of turns.
-- [Spam Filter](https://www.aiwingschool.com/labs/spam-filter): building a first AI classifier and testing it on unseen data.
-- [Enrol](https://www.aiwingschool.com/register): the AI Builder Program enrolment form for students of Classes 6–10 across India.
+- [Home](https://www.aiwingschool.com/)
+- [AI Builder Weekend](https://www.aiwingschool.com/weekend): schedule, dates, price and booking.
+- [For schools](https://www.aiwingschool.com/schools): teacher sessions, student Build Days, lesson list and prices.
+- [AI Builder Program](https://www.aiwingschool.com/register): enrolment for Classes 6 to 10.
+- [Free labs](https://www.aiwingschool.com/labs)
+- [Model Studio](https://www.aiwingschool.com/labs/studio)
 - [Privacy Policy](https://www.aiwingschool.com/privacy)
 - [Terms of Use](https://www.aiwingschool.com/terms)

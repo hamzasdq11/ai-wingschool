@@ -74,9 +74,10 @@ export default defineConfig([
 
 ## Form submissions (Supabase)
 
-Two forms, two different write paths:
+Forms and their write paths (weekend bookings and school enquiries have
+their own section below):
 
-- **Demo form**: inserts directly into `demo_requests` via `supabase-js`
+- **Call-back form**: inserts directly into `demo_requests` via `supabase-js`
   with the publishable key (insert-only RLS policy).
 - **Program enrolment**: goes through `api/register.ts` and an
   email-verification step (next section). There is **no** anon insert
@@ -105,6 +106,30 @@ count `verified_at is not null` toward registration targets.
 
 On submit failure the forms show a WhatsApp (demo) or email
 (registration) fallback.
+
+## Weekend bookings and school enquiries
+
+`/weekend` and `/schools` post to `api/book.ts`, which writes to the
+`bookings` table with the service role and emails the team through
+Resend. Either one is enough for the booking to count, so a missing
+table or a mail outage alone never loses a customer.
+
+- **One-time setup**: run `supabase/schema.sql` again in the SQL Editor
+  (it adds `bookings`). Until then bookings still arrive by email.
+- **Prices, dates and seat limits** live in `src/lib/offers.ts`.
+  `api/book.ts` keeps its own copy, so change both. Set `full: true` on
+  a weekend to stop taking bookings for it.
+- **Payments**: set `VITE_UPI_ID` and `VITE_UPI_NAME` (and optionally
+  `VITE_RAZORPAY_URL`) in Vercel, then redeploy. Families see a QR code
+  or a button that opens their UPI app, with the booking code in the
+  note, and send a screenshot on WhatsApp.
+- **When money arrives**: in Table Editor, set `status` to `paid` and
+  fill in `paid_amount` and `paid_at`.
+- **Chasing payment**: send `/pay?code=W-XXXXX&amount=999`.
+- **Referrals**: any `?ref=` on the first link someone opens is saved in
+  the booking's `attribution`.
+- **Who teaches** is one line in `src/lib/team.ts`; FAQs are in
+  `src/lib/faqs.ts` and also feed the search engine markup.
 
 ## Email verification (registration OTP)
 

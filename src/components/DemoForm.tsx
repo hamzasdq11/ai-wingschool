@@ -22,8 +22,8 @@ const formatPhone = (digits: string) =>
 function defaultSuccessMessage(firstName: string) {
   return (
     <>
-      Thanks{firstName ? `, ${firstName}` : ""}. We&apos;ll WhatsApp you within
-      2 hours to confirm a slot.
+      Thanks{firstName ? `, ${firstName}` : ""}. We&apos;ll be in touch by
+      tomorrow.
     </>
   );
 }

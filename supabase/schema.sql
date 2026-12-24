@@ -111,6 +111,46 @@ create policy "public can book demo"
   to anon
   with check (true);
 
+-- Weekend seats and school enquiries (/weekend, /schools), written only by
+-- api/book.ts with the service role. `code` is what a parent quotes when
+-- paying. Mark money as it arrives, here in the Table Editor:
+-- status = paid, paid_amount, paid_at. What has been collected so far:
+--   select coalesce(sum(paid_amount), 0) from public.bookings where status = 'paid';
+create table if not exists public.bookings (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  code text not null unique check (code ~ '^[WS]-[A-Z0-9]{5}$'),
+  kind text not null check (kind in ('weekend','school')),
+  status text not null default 'new' check (status in ('new','paid','cancelled','refunded')),
+  name text not null check (char_length(name) between 1 and 80),
+  phone text not null check (phone ~ '^[6-9][0-9]{9}$'),
+  email text check (char_length(email) <= 254),
+  batch text check (char_length(batch) <= 20),
+  children smallint check (children between 1 and 5),
+  child text check (char_length(child) <= 60),
+  grade smallint check (grade between 6 and 12),
+  school text check (char_length(school) <= 140),
+  city text check (char_length(city) <= 80),
+  role text check (char_length(role) <= 60),
+  interest text check (interest in ('teachers','students','both','unsure')),
+  note text check (char_length(note) <= 600),
+  amount integer check (amount >= 0),
+  paid_amount integer check (paid_amount >= 0),
+  paid_at timestamptz,
+  utm_source text check (char_length(utm_source) <= 160),
+  utm_medium text check (char_length(utm_medium) <= 160),
+  utm_campaign text check (char_length(utm_campaign) <= 160),
+  ref text check (char_length(ref) <= 160),
+  referrer text check (char_length(referrer) <= 300),
+  ip text check (char_length(ip) <= 64)
+);
+
+create index if not exists bookings_created_idx on public.bookings (created_at desc);
+create index if not exists bookings_phone_idx on public.bookings (phone, created_at desc);
+
+-- No policies: the publishable key can neither read nor write this table.
+alter table public.bookings enable row level security;
+
 -- Registration funnel events, logged fire-and-forget from the client
 -- (src/lib/analytics.ts): register_view → form_start → submit_success
 -- (code emailed) → verified (code entered). Insert-only for the site;

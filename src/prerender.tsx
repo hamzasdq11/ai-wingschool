@@ -8,6 +8,7 @@ import { StaticRouter } from "react-router-dom";
 import App from "./App";
 
 export { PAGE_META, SITE_URL } from "./lib/seo";
+export { JSON_LD } from "./lib/jsonld";
 
 export function render(url: string) {
   return renderToString(

@@ -119,9 +119,16 @@
 }
 
 .section-shell {
-  max-width: 84rem;
+  max-width: 80rem;
   margin: 0 auto;
   padding: 7rem 1.5rem;
+}
+
+@media (width >= 64rem) {
+  /* Same edges as the nav bar. */
+  .section-shell {
+    padding-inline: 2rem;
+  }
 }
 
 .section-copy {
@@ -162,7 +169,7 @@
 }
 
 .section-line {
-  max-width: 84rem;
+  max-width: 80rem;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -348,6 +355,56 @@
   transform: translateY(-1px);
   border-color: rgba(19, 53, 184, 0.5);
   background: rgba(19, 53, 184, 0.04);
+}
+
+/* On the painted-sky heroes. */
+.sky-hero .display-script {
+  color: #ffffff;
+  font-size: 1.1em;
+  white-space: nowrap;
+}
+
+/* Keeps white text readable over the clouds, then fades into the page. Text
+   fills the width on phones and sits on the left on wide screens. */
+.sky-shade {
+  background:
+    linear-gradient(180deg, rgba(244, 243, 238, 0) 84%, #f4f3ee 100%),
+    linear-gradient(180deg, rgba(9, 40, 132, 0.66) 0%, rgba(9, 40, 132, 0.58) 58%, rgba(9, 40, 132, 0) 92%);
+}
+
+@media (width >= 64rem) {
+  .sky-shade {
+    background:
+      linear-gradient(180deg, rgba(244, 243, 238, 0) 80%, #f4f3ee 100%),
+      linear-gradient(90deg, rgba(9, 40, 132, 0.66) 0%, rgba(9, 40, 132, 0.4) 48%, rgba(9, 40, 132, 0) 88%);
+  }
+}
+
+.sky-button {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #1335b8;
+  font-size: 1rem;
+  padding: 1rem 1.7rem;
+  box-shadow: 0 14px 34px rgba(5, 20, 80, 0.28);
+}
+
+.sky-button:hover {
+  background: #eef1fb;
+  border-color: #eef1fb;
+  box-shadow: 0 16px 38px rgba(5, 20, 80, 0.34);
+}
+
+.sky-ghost {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  font-size: 1rem;
+  padding: 1rem 1.5rem;
+}
+
+.sky-ghost:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .blue-chip {

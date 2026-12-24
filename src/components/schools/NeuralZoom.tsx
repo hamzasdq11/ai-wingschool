@@ -736,7 +736,7 @@ export function NeuralZoom() {
                     color: "rgba(255,255,255,0.5)",
                   }}
                 >
-                  Three free labs let you build with this yourself.
+                  Free labs let you build with this yourself.
                   {!reduced && (
                     <>
                       {" "}

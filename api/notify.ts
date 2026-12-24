@@ -49,17 +49,17 @@ const JOURNEY = [
   {
     number: "01",
     title: "Live classes",
-    desc: "Four weeks of live, hands-on sessions in a small cohort, starting from zero and taught by IIT/IIM graduates.",
+    desc: "Four weekends of live online classes in a small group, from Saturday 6 February. You start from zero.",
   },
   {
     number: "02",
     title: "Your own AI project",
-    desc: "You pick a problem worth solving and build a real AI project around it, mentored one-on-one, with a hardware kit shipped to your door.",
+    desc: "You pick a problem worth solving and build an AI project around it, with a mentor to help when you get stuck.",
   },
   {
     number: "03",
-    title: "Flagship Expo Day",
-    desc: "You present your project live before IIT/IIM mentors and a panel of industry experts, and collect your certificate on stage.",
+    title: "Family showcase",
+    desc: "You present your project online to families and mentors, and get a certificate with your name and your project on it.",
   },
 ];
 
@@ -113,7 +113,7 @@ function confirmationHtml(firstName: string): string {
   ).join("");
 
   return (
-    `<div style="display:none;max-height:0;overflow:hidden;">Your AI Builder Program enrolment has been received. We will be in touch with your cohort details.</div>` +
+    `<div style="display:none;max-height:0;overflow:hidden;">Your AI Builder Program enrolment has been received. We will call to confirm your seat and dates.</div>` +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f3ee;margin:0;">` +
     `<tr><td align="center" style="padding:36px 16px;">` +
     // No width attribute on the card: it acts as a min-width in the
@@ -157,7 +157,7 @@ function confirmationHtml(firstName: string): string {
     `<tr><td style="padding:6px 44px 0;">` +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>` +
     `<td style="background-color:#eef1fb;border-radius:12px;padding:18px 22px;font-family:${FONT_STACK};font-size:14px;line-height:1.6;color:#0a0a0a;">` +
-    `<b style="color:${BRAND_BLUE};">A mentor will reach out shortly.</b> We will confirm your cohort start date, share the joining details and answer anything you want to ask before you begin.` +
+    `<b style="color:${BRAND_BLUE};">We&rsquo;ll call you shortly.</b> We will confirm your seat and the dates, go through the fee with your parents, and answer anything you want to ask before you begin.` +
     `</td></tr></table>` +
     `</td></tr>` +
     // WhatsApp button
@@ -190,7 +190,7 @@ function confirmationText(firstName: string): string {
     "HOW THE PROGRAM RUNS",
     ...JOURNEY.map((s) => `${s.number}. ${s.title}: ${s.desc}`),
     "",
-    "A mentor will reach out shortly to confirm your cohort start date, share the joining details and answer anything you want to ask before you begin.",
+    "We'll call you shortly to confirm your seat and the dates, go through the fee with your parents, and answer anything you want to ask before you begin.",
     "",
     `Questions? Message us on WhatsApp: https://wa.me/917355080850 or write to ${CONTACT_EMAIL}.`,
     "",
@@ -245,7 +245,7 @@ function buildEmails(table: string, record: Record<string, unknown>, notifyEmail
               ["WhatsApp", "phone"],
               ["Class", "grade"],
             ]) +
-            `</table><p style="color:#666">They expect a WhatsApp reply within 2 hours.</p>`,
+            `</table><p style="color:#666">We told them they would hear from us by tomorrow.</p>`,
         ),
       },
     ];

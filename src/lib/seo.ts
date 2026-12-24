@@ -8,6 +8,9 @@ export type PageMeta = {
   title: string;
   description: string;
   noindex?: boolean;
+  /** Preview card for WhatsApp and social links; defaults to /og.jpg. */
+  image?: string;
+  imageAlt?: string;
 };
 
 export const PAGE_META = {
@@ -15,31 +18,53 @@ export const PAGE_META = {
     path: "/",
     title: "AI Wingschool: Teenagers Learning to Think and Build with AI",
     description:
-      "Free block-coding labs for Classes 6–10, plus a live AI Builder Program where students build a real AI project and present it on stage. Mentored by IIT & IIM graduates.",
+      "Students in Classes 6 to 12 train their own AI and turn it into an app. Free labs, a live online weekend for ₹999, and AI sessions for schools.",
+  },
+  weekend: {
+    path: "/weekend",
+    title: "AI Builder Weekend: Your Child Builds an AI App, ₹999 | AI Wingschool",
+    description:
+      "Two live online mornings for Classes 6 to 12. Your child picks a problem, trains an AI, and sends you a link to a working app. January 2027 dates, ₹999.",
+    image: "/og/weekend.jpg",
+    imageAlt: "This weekend, your child builds an AI app. Live online, Classes 6 to 12, ₹999.",
+  },
+  schools: {
+    path: "/schools",
+    title: "AI Training for Teachers and Students, Classes 6 to 8 | AI Wingschool",
+    description:
+      "A live 3-hour session for your teachers, six ready-to-run AI lessons for Classes 6 to 8, and an AI Build Day for students. From ₹9,999 per school.",
+    image: "/og/schools.jpg",
+    imageAlt: "AI lessons your teachers can run on Monday. Teacher sessions and student Build Days for schools.",
+  },
+  pay: {
+    path: "/pay",
+    title: "Pay for your booking | AI Wingschool",
+    description: "Pay for an AI Wingschool booking by UPI.",
+    noindex: true,
   },
   register: {
     path: "/register",
-    title: "Enrol: AI Builder Program, Classes 6–10 | AI Wingschool",
+    title: "AI Builder Program: Four Weeks, Classes 6–10 | AI Wingschool",
     description:
-      "Enrol in the AI Builder Program: four weeks of live, hands-on classes for Classes 6–10, a real AI project of your own, and Flagship Expo Day. No coding needed to start.",
+      "Four weeks of live weekend classes for Classes 6 to 10, from 6 February 2027. Understand how AI works and build a project of your own with a mentor. ₹4,999.",
   },
   privacy: {
     path: "/privacy",
     title: "Privacy Policy | AI Wingschool",
     description:
-      "How AI Wingschool collects, uses, and protects the information families share through AI Builder Program enrolments and mentor-call bookings.",
+      "How AI Wingschool collects, uses and protects the information families and schools share when they book, enrol or use the free labs.",
   },
   terms: {
     path: "/terms",
     title: "Terms of Use | AI Wingschool",
     description:
-      "The terms that govern use of aiwingschool.com, the free coding labs, and participation in the AI Builder Program.",
+      "The terms for using aiwingschool.com, the free labs, and our paid weekends, program and school sessions, including refunds.",
   },
   labs: {
     path: "/labs",
-    title: "Free Coding & AI Labs for Classes 6–10 | AI Wingschool",
+    title: "Free AI & Coding Labs for Classes 6 to 12 | AI Wingschool",
     description:
-      "Free, hands-on block-coding labs for Classes 6–10: guide a plane with loops and conditionals, draw with code, and build a spam filter to see how AI learns.",
+      "Free, hands-on labs for Classes 6 to 12: train an AI and publish it as an app, guide a plane with block code, draw with loops, and build a spam filter.",
   },
   labFlightPath: {
     path: "/labs/flight-path",
@@ -55,6 +80,18 @@ export const PAGE_META = {
     path: "/labs/spam-filter",
     title: "Spam Filter: Build Your First AI Classifier | AI Wingschool Labs",
     description: "Write rules that sort spam from safe messages, then test them on new data to see how AI models learn and generalise.",
+  },
+  labStudio: {
+    path: "/labs/studio",
+    title: "Model Studio: Train an AI and Share It as an App | AI Wingschool Labs",
+    description:
+      "Teach an AI with your own examples, test it, and publish it as a chatbot or drawing app with a link. Free, no sign-up, and nothing leaves your device.",
+  },
+  play: {
+    path: "/play",
+    title: "An AI app built by a student | AI Wingschool",
+    description: "A student trained this AI in Model Studio. Try to fool it, then build your own for free.",
+    noindex: true,
   },
   notFound: {
     path: "/",

@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
 
 import { WHATSAPP_URL } from "../lib/contact";
+import { WEEKEND, rupees } from "../lib/offers";
 
-export function StickyMobileCTA() {
+export function StickyMobileCTA({
+  label = `Book a weekend, ${rupees(WEEKEND.price)}`,
+  href = "/weekend#book",
+}: {
+  label?: string;
+  href?: string;
+}) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -42,24 +49,12 @@ export function StickyMobileCTA() {
           </svg>
         </a>
         <a
-          href="/#book"
+          href={href}
           className="ui-button flex-1"
           style={{ padding: "0.6rem 1rem", fontSize: "0.8rem" }}
         >
-          Talk to a mentor →
+          {label}
         </a>
-      </div>
-      <div
-        className="px-4 pb-1.5 text-center"
-        style={{
-          fontFamily: "var(--font-body)",
-          fontSize: "9px",
-          letterSpacing: "0.16em",
-          textTransform: "uppercase",
-          color: "rgba(15,15,15,0.55)",
-        }}
-      >
-        Free labs · Limited seats per cohort
       </div>
     </div>
   );

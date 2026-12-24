@@ -3,13 +3,21 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { Reveal } from "../components/Reveal";
 import { applicationMailto, CONTACT_EMAIL } from "../lib/contact";
+import { PROGRAM, WEEKEND, rupees } from "../lib/offers";
 import { PAGE_META, usePageMeta } from "../lib/seo";
 import { getAttribution, track } from "../lib/analytics";
 
 const facts = [
-  { value: "4 weeks", label: "Live, hands-on" },
-  { value: "Classes 6–10", label: "Across India" },
-  { value: "Small cohorts", label: "Limited seats" },
+  { value: `${PROGRAM.weeks} weekends`, label: "Live online" },
+  { value: PROGRAM.starts.replace(/^\w+ | \d{4}$/g, ""), label: "First class" },
+  { value: rupees(PROGRAM.price), label: `${rupees(PROGRAM.price - WEEKEND.price)} if you did a weekend` },
+];
+
+const weeks = [
+  ["How a machine learns", "Open up a model, change what's inside, and see why it gets things wrong."],
+  ["Your problem, your data", "Choose something worth solving and collect the examples it needs."],
+  ["Build and break", "Train it, let others try to fool it, and make it better."],
+  ["Show it", "Finish, publish, and present it to families at an online showcase."],
 ];
 
 type FieldName =
@@ -460,14 +468,15 @@ export function Register() {
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pt-14 pb-24 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-16 lg:px-8 lg:pt-20">
           <Reveal className="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
             <p className="section-kicker mb-4">
-              AI Builder Program · Class 6–10
+              AI Builder Program · Classes 6–10
             </p>
             <h1 className="section-heading mb-6">
               See how far your{" "}
               <em className="display-script">thinking</em> can take you.
             </h1>
             <p className="section-body max-w-lg">
-              The AI Builder Program is four weeks of live, hands-on building for young thinkers, makers and the relentlessly curious. You learn how modern AI actually works, build a real project of your own, and present it on the Flagship Expo Day stage.
+              Four weekends of live online classes and one project that&apos;s yours from start to finish. You&apos;ll learn
+              how AI models work by building one, with a mentor to help when you&apos;re stuck.
             </p>
 
             <div className="mt-9 grid gap-y-5 sm:grid-cols-3 sm:gap-x-6">
@@ -490,6 +499,31 @@ export function Register() {
                 </div>
               ))}
             </div>
+          </Reveal>
+          <Reveal delay={80} className="order-3 lg:order-none lg:col-start-1 lg:row-start-2">
+            <ol className="max-w-lg border-b border-black/10">
+              {weeks.map(([title, text], i) => (
+                <li key={title} className="grid grid-cols-[2.2rem_1fr] border-t border-black/10 py-5">
+                  <span className="text-[1.1rem] text-[#1335b8]">{i + 1}</span>
+                  <span>
+                    <span className="block text-[1.12rem] tracking-[-0.015em] text-[#0a0a0a]">{title}</span>
+                    <span className="ui-body-sm mt-1 block" style={{ fontSize: "0.95rem" }}>
+                      {text}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="ui-body mt-7 max-w-lg">
+              New to this? Start with the{" "}
+              <a href="/weekend" className="text-[#1335b8] underline underline-offset-4">
+                AI Builder Weekend
+              </a>
+              . It&apos;s two mornings, {rupees(WEEKEND.price)}, and the fee comes off the program.
+            </p>
+            <p className="ui-body mt-4 max-w-lg">
+              Sitting board exams this year? Skip this one. Tell us and we&apos;ll save you a seat in the next.
+            </p>
           </Reveal>
           <Reveal
             delay={120}
@@ -732,7 +766,7 @@ export function Register() {
                       Enrol in the Builder Program
                     </p>
                     <p className="ui-caption mt-1">
-                      Rolling admissions · limited seats
+                      Nothing to pay today. We call your parents first.
                     </p>
                   </div>
 

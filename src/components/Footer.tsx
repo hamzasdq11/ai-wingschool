@@ -9,10 +9,11 @@ import {
 } from "../lib/contact";
 
 const programLinks = [
-  { label: "Free coding labs", href: "/labs" },
-  { label: "Enrol", href: "/register" },
-  { label: "Pricing", href: "/#faq" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "AI Builder Weekend", href: "/weekend" },
+  { label: "AI Builder Program", href: "/register" },
+  { label: "For schools", href: "/schools" },
+  { label: "Model Studio", href: "/labs/studio" },
+  { label: "All free labs", href: "/labs" },
 ];
 
 const connectLinks = [
@@ -64,7 +65,7 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-14">
-            <FooterColumn label="Program" links={programLinks} />
+            <FooterColumn label="Learn" links={programLinks} />
             <FooterColumn label="Connect" links={connectLinks} />
             <div className="flex flex-col gap-3">
               <FooterLabel>Reach us</FooterLabel>

@@ -21,7 +21,7 @@ export function HowAIWorks() {
         <p className="section-body mb-14">
           Most students are told AI is too advanced to understand. It
           isn&apos;t. Underneath every model everyone is talking about is
-          arithmetic a Class 6 student can follow &mdash; and once you&apos;ve
+          arithmetic a Class 6 student can follow, and once you&apos;ve
           seen it, you can start building with it.
         </p>
       </Reveal>
@@ -57,7 +57,7 @@ export function HowAIWorks() {
               }}
             >
               Don&apos;t take our word for it.{" "}
-              <em className="display-script">Try one.</em>
+              <em className="display-script" style={{ color: "#ffffff" }}>Try one.</em>
             </h3>
             <p
               className="mt-4 max-w-md"
