@@ -20,7 +20,7 @@ const OFFERS = [
     name: "School weekend",
     price: 0,
     unit: `for the school. Parents pay ${rupees(WEEKEND.groupPrice)} per student`,
-    line: "Two mornings, live online, just for your students",
+    line: "Saturday and Sunday afternoon, live online, just for your students",
     points: [
       "Classes 6 to 12, from 25 students",
       "Every student publishes an AI app their family can open",

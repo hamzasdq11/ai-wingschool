@@ -29,6 +29,7 @@ const FONT = "-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const WEEKEND_PRICE = 999;
 const WEEKEND_GROUP_PRICE = 799;
 const WEEKEND_TIME = "11:00 am to 1:30 pm";
+const SCHOOL_WEEKEND_TIME = "3:30 to 6:00 pm";
 const BATCHES: Record<string, { label: string; starts: string }> = {
   "2-jan": { label: "2 and 3 January", starts: "2027-01-02T11:00:00+05:30" },
   "9-jan": { label: "9 and 10 January", starts: "2027-01-09T11:00:00+05:30" },
@@ -175,6 +176,7 @@ const esc = (v: unknown) =>
     .replace(/"/g, "&quot;");
 
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const classTime = (row: Row) => (row.school ? SCHOOL_WEEKEND_TIME : WEEKEND_TIME);
 const payUrl = (row: Row) => `${SITE_URL}/pay?code=${row.code}&amount=${row.amount}`;
 const firstName = (name: string) => name.split(/\s+/)[0] ?? "";
 
@@ -195,13 +197,13 @@ function teamEmail(row: Row, source: ReturnType<typeof attribution>, saved: bool
   const weekend = row.kind === "weekend";
   const batch = row.batch ? BATCHES[row.batch].label : "";
   const reply = weekend
-    ? `Hi ${firstName(row.name)}, this is AI Wingschool. ${row.child}'s seat for the AI Builder Weekend (${batch}, ${WEEKEND_TIME}) is on hold. Booking ${row.code}, ${rupees(row.amount ?? 0)}. You can pay here: ${payUrl(row)} and send me the screenshot. Any questions, just ask.`
+    ? `Hi ${firstName(row.name)}, this is AI Wingschool. ${row.child}'s seat for the AI Builder Weekend (${batch}, ${classTime(row)}) is on hold. Booking ${row.code}, ${rupees(row.amount ?? 0)}. You can pay here: ${payUrl(row)} and send me the screenshot. Any questions, just ask.`
     : `Hello ${row.name}, thank you for writing to AI Wingschool about ${row.school}. When would be a good time for a 10-minute call today or tomorrow?`;
   const cameFrom = [source.ref && `ref ${source.ref}`, source.utm_source, source.utm_campaign, source.referrer].filter(Boolean).join(", ");
   const rows: [string, unknown][] = weekend
     ? [
         ["Booking", row.code],
-        ["Weekend", batch],
+        ["Weekend", `${batch}, ${classTime(row)}`],
         ["With school", row.school],
         ["Child", `${row.child}, Class ${row.grade}`],
         ["Children", row.children],
@@ -241,7 +243,7 @@ function customerEmail(row: Row) {
   const heading = weekend ? `${row.child}'s seat is on hold.` : "Thank you. We'll call you.";
   const body = weekend
     ? [
-        `The AI Builder Weekend runs live online on ${batch}, ${WEEKEND_TIME} on both days.`,
+        `The AI Builder Weekend runs live online on ${batch}, ${classTime(row)} on both days.`,
         `Please pay ${rupees(row.amount ?? 0)} within 24 hours to keep the seat, and send us the screenshot on WhatsApp. We'll reply with your confirmation and the joining link.`,
         `You'll need a laptop, tablet or phone with Chrome, and a steady internet connection. Nothing to install.`,
         `If plans change before the weekend starts, tell us and we'll refund you in full.`,

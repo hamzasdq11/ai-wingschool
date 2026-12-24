@@ -21,7 +21,9 @@ export const PROGRAM = {
 
 export const SCHOOL = {
   /** A weekend just for one school's students. Parents pay WEEKEND.groupPrice
-   *  each through /weekend?group=School+Name, so the school pays nothing. */
+   *  each through /weekend?group=School+Name&batch=9-jan, so the school pays
+   *  nothing. In the afternoon, because the open batch has the morning. */
+  weekendTime: "3:30 to 6:00 pm",
   weekendMin: 25,
   freeTrainingFrom: 40,
   teacherSession: 9999,

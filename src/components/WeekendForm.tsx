@@ -1,9 +1,10 @@
 import { useId, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { readGroup, sendBooking, validPhone } from "../lib/booking";
+import { sendBooking, validPhone } from "../lib/booking";
 import { whatsappUrl } from "../lib/contact";
 import { useHydrated } from "../lib/hydrated";
 import { BATCHES, WEEKEND, rupees, upcoming, weekendTotal } from "../lib/offers";
+import { useSchoolLink } from "../lib/schoolLink";
 import { Labelled, PhoneInput, Trap } from "./FormBits";
 import { PaymentPanel } from "./PaymentPanel";
 
@@ -11,7 +12,14 @@ export function WeekendForm() {
   const ids = useId();
   // Prerendered with every weekend; past ones drop off once the page is live.
   const hydrated = useHydrated();
-  const batches = useMemo(() => (hydrated ? upcoming(new Date()) : BATCHES), [hydrated]);
+  const link = useSchoolLink();
+  const batches = useMemo(() => {
+    const all = hydrated ? upcoming(new Date()) : BATCHES;
+    if (!link.group) return all;
+    // A school's class has its own seats, on the weekend the school chose.
+    const theirs = all.filter((b) => b.id === link.batch);
+    return (theirs.length ? theirs : all).map((b) => ({ ...b, full: false }));
+  }, [hydrated, link]);
   const [picked, setPicked] = useState("");
   const [children, setChildren] = useState(1);
   const [child, setChild] = useState("");
@@ -24,7 +32,6 @@ export function WeekendForm() {
   const [state, setState] = useState<"idle" | "sending" | "failed">("idle");
   const [booked, setBooked] = useState<{ code: string; amount: number; label: string } | null>(null);
 
-  const link = useMemo(() => (hydrated ? readGroup() : { group: "", batch: "" }), [hydrated]);
   const open = batches.filter((b) => !b.full);
   const batch = picked || (open.find((b) => b.id === link.batch) ?? open[0])?.id || "";
   const amount = weekendTotal(children, link.group !== "");
@@ -54,7 +61,7 @@ export function WeekendForm() {
           {child.trim() || "Your child"}&apos;s seat is on hold.
         </h3>
         <p className="ui-body mt-3 mb-6">
-          {booked.label}, {WEEKEND.time}. Pay {rupees(booked.amount)} within 24 hours to keep it.
+          {booked.label}, {link.time}. Pay {rupees(booked.amount)} within 24 hours to keep it.
         </p>
         <PaymentPanel code={booked.code} amount={booked.amount} />
       </div>
@@ -90,7 +97,8 @@ export function WeekendForm() {
 
       {link.group && (
         <p className="rounded-[0.9rem] bg-[#eef1fb] px-4 py-3 text-[0.95rem] leading-relaxed text-[#16226f]">
-          You&apos;re booking with {link.group}. The school price is {rupees(WEEKEND.groupPrice)} per child.
+          You&apos;re booking with {link.group}. Classes run {link.time} on both days, and the school price is{" "}
+          {rupees(link.price)} per child.
         </p>
       )}
 

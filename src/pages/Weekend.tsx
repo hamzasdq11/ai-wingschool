@@ -9,6 +9,7 @@ import { WeekendForm } from "../components/WeekendForm";
 import { WHATSAPP_URL } from "../lib/contact";
 import { WEEKEND_FAQS } from "../lib/faqs";
 import { WEEKEND, rupees } from "../lib/offers";
+import { useSchoolLink } from "../lib/schoolLink";
 import { PAGE_META, usePageMeta } from "../lib/seo";
 import { TEACHER_INTRO, TRACK_RECORD } from "../lib/team";
 
@@ -48,12 +49,13 @@ const IDEAS = [
 
 export function Weekend() {
   usePageMeta(PAGE_META.weekend);
+  const { group, time, price } = useSchoolLink();
   return (
     <div className="min-h-screen pb-24 md:pb-0">
       <Navbar />
       <main>
         <SkyHero
-          kicker={`${WEEKEND.classes}. Live online, two mornings.`}
+          kicker={`${WEEKEND.classes}. Live online, Saturday and Sunday.`}
           title={
             <>
               This weekend, your child builds an <em className="display-script">AI app.</em>
@@ -74,21 +76,21 @@ export function Weekend() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#book" className="ui-button sky-button">
-              Book a seat, {rupees(WEEKEND.price)}
+              Book a seat, {rupees(price)}
             </a>
             <a href="/labs/studio" className="ui-button-secondary sky-ghost">
               Try the tool free
             </a>
           </div>
           <p className="mt-6 text-[0.95rem] text-white/80">
-            Saturday and Sunday, {WEEKEND.time}. {WEEKEND.seats} seats each weekend.
+            {group ? `For students of ${group}, ${time} on both days.` : `Saturday and Sunday, ${time}. ${WEEKEND.seats} seats each weekend.`}
           </p>
         </SkyHero>
 
         <section className="section-shell" style={{ paddingTop: "4rem" }}>
           <Reveal className="section-copy mb-12">
             <h2 className="section-heading">
-              Two mornings, one <em>working app.</em>
+              Two days, one <em>working app.</em>
             </h2>
           </Reveal>
           <div className="grid gap-5 lg:grid-cols-2">
@@ -171,11 +173,13 @@ export function Weekend() {
                 Book a <em>weekend.</em>
               </h2>
               <p className="mt-6 text-[2.6rem] leading-none tracking-[-0.04em] text-[#0a0a0a]" style={{ fontFamily: "var(--font-display)" }}>
-                {rupees(WEEKEND.price)}
+                {rupees(price)}
                 <span className="ml-2 text-[1rem] tracking-normal text-[#6a6a6a]">per child, both days</span>
               </p>
               <p className="mt-2 text-[1rem] text-[#4a4a4a]">
-                {rupees(WEEKEND.groupPrice)} each when two or more book together. Siblings, cousins, best friends.
+                {group
+                  ? `The price for families at ${group}.`
+                  : `${rupees(WEEKEND.groupPrice)} each when two or more book together. Siblings, cousins, best friends.`}
               </p>
               <ul className="mt-7 flex flex-col gap-3 text-[0.98rem] leading-relaxed text-[#3a3a3a]">
                 <li>Full refund if you cancel before the weekend starts.</li>
@@ -202,7 +206,7 @@ export function Weekend() {
         </section>
       </main>
       <Footer />
-      <StickyMobileCTA label={`Book a seat, ${rupees(WEEKEND.price)}`} href="#book" />
+      <StickyMobileCTA label={`Book a seat, ${rupees(price)}`} href="#book" />
     </div>
   );
 }

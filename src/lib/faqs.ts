@@ -68,7 +68,7 @@ export const WEEKEND_FAQS: Faq[] = [
 export const SCHOOL_FAQS: Faq[] = [
   {
     q: "How does a school weekend work?",
-    a: `You pick a weekend and forward our note to parents. They book on our site at ${rupees(WEEKEND.groupPrice)} per child and pay us directly, so the school handles no money. We run it for ${SCHOOL.weekendMin} students or more. If ${SCHOOL.freeTrainingFrom} or more join, your teachers get the three-hour session free.`,
+    a: `You pick a weekend in January and forward our note to parents. Classes run ${SCHOOL.weekendTime} on Saturday and Sunday, online. Parents book on our site at ${rupees(WEEKEND.groupPrice)} per child and pay us directly, so the school handles no money. We run it for ${SCHOOL.weekendMin} students or more. If ${SCHOOL.freeTrainingFrom} or more join, your teachers get the three-hour session free.`,
   },
   {
     q: "Is this a CBSE course?",
