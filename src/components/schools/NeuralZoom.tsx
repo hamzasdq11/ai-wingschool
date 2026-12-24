@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 
 const ACT1_END = 1.6;
@@ -160,19 +160,28 @@ const captions = [
   "Every thread is a weight: green pulls toward yes, red pushes toward no.",
 ];
 
+const REDUCED = "(prefers-reduced-motion: reduce)";
+const onReducedChange = (notify: () => void) => {
+  const query = window.matchMedia(REDUCED);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+
 export function NeuralZoom() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [runId, setRunId] = useState(0);
-  const [reduced] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  // The prerendered page can't know this setting, so hydration starts from
+  // false and the visitor's real answer follows straight after.
+  const reduced = useSyncExternalStore(
+    onReducedChange,
+    () => window.matchMedia(REDUCED).matches,
+    () => false,
   );
-  const [phase, setPhase] = useState<"anim" | "done">(
-    reduced ? "done" : "anim",
-  );
-  const [capIdx, setCapIdx] = useState(reduced ? -1 : 0);
+  const [animPhase, setPhase] = useState<"anim" | "done">("anim");
+  const [animCap, setCapIdx] = useState(0);
+  const phase = reduced ? "done" : animPhase;
+  const capIdx = reduced ? -1 : animCap;
 
   useEffect(() => {
     // Only nudge on replay; on first mount the animation is scroll-triggered,
