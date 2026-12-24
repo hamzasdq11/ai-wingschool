@@ -68,7 +68,7 @@ export const WEEKEND_FAQS: Faq[] = [
 export const SCHOOL_FAQS: Faq[] = [
   {
     q: "How does a school weekend work?",
-    a: `You pick a weekend in January and forward our note to parents. Classes run ${SCHOOL.weekendTime} on Saturday and Sunday, online. Parents book on our site at ${rupees(WEEKEND.groupPrice)} per child and pay us directly, so the school handles no money. We run it for ${SCHOOL.weekendMin} students or more. If ${SCHOOL.freeTrainingFrom} or more join, your teachers get the three-hour session free.`,
+    a: `You pick a weekend in January and forward our note to parents. Classes run ${SCHOOL.weekendTime} on Saturday and Sunday, online. Parents book on our site at ${rupees(WEEKEND.groupPrice)} per child and pay us directly, so the school handles no money. We run it for ${SCHOOL.weekendMin} students or more. If fewer book, each family chooses between a seat in our open class and a full refund. If ${SCHOOL.freeTrainingFrom} or more join, your teachers get the three-hour session free.`,
   },
   {
     q: "Is this a CBSE course?",
@@ -76,7 +76,7 @@ export const SCHOOL_FAQS: Faq[] = [
   },
   {
     q: "What does our computer lab need?",
-    a: "Computers with Chrome and an internet connection. Two students can share one. There's nothing to install, and no webcams, admin rights or student logins are needed.",
+    a: "Computers with Chrome and an internet connection. Two students can share one. Once Model Studio has opened, it keeps working even if the internet drops. There's nothing to install, and no webcams, admin rights or student logins are needed.",
   },
   {
     q: "What student data do you collect?",

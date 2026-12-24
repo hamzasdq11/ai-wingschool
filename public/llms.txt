@@ -46,6 +46,7 @@ Free, with no sign-up, no installs and no account. Everything runs in the browse
 - [Home](https://www.aiwingschool.com/)
 - [AI Builder Weekend](https://www.aiwingschool.com/weekend): schedule, dates, price and booking.
 - [For schools](https://www.aiwingschool.com/schools): teacher sessions, student Build Days, lesson list and prices.
+- [The unfair critic](https://www.aiwingschool.com/lessons/the-unfair-critic.pdf): a complete Class 7 lesson on bias in AI, with a worksheet, free to copy.
 - [AI Builder Program](https://www.aiwingschool.com/register): enrolment for Classes 6 to 10.
 - [Free labs](https://www.aiwingschool.com/labs)
 - [Model Studio](https://www.aiwingschool.com/labs/studio)

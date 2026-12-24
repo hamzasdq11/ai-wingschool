@@ -195,6 +195,9 @@ export function Schools() {
               Each fits a normal period, needs only a browser, and comes with what to say, where students get stuck, and how
               to assess it.
             </p>
+            <a href="/lessons/the-unfair-critic.pdf" target="_blank" rel="noreferrer" className="ui-button-secondary mt-7">
+              Take one free (PDF)
+            </a>
           </Reveal>
           <div className="grid gap-5 lg:grid-cols-3">
             {LESSONS.map((l, i) => (

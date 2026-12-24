@@ -1,7 +1,7 @@
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from "../lib/contact";
-import { PROGRAM, WEEKEND, rupees } from "../lib/offers";
+import { PROGRAM, SCHOOL, WEEKEND, rupees } from "../lib/offers";
 import { PAGE_META, usePageMeta } from "../lib/seo";
 
 const sections = [
@@ -19,7 +19,7 @@ const sections = [
   },
   {
     title: "Refunds for weekends",
-    body: "Cancel before the first class starts and we refund everything. If your child attends on Saturday and it isn't right for them, tell us by 9 pm that day and we still refund everything. You can move a booking to another weekend once, at no cost, if you tell us before it starts. If we cancel a class, you choose between a full refund and another date. Refunds go back the way you paid, within seven days.",
+    body: `Cancel before the first class starts and we refund everything. If your child attends on Saturday and it isn't right for them, tell us by 9 pm that day and we still refund everything. You can move a booking to another weekend once, at no cost, if you tell us before it starts. If we cancel a class, you choose between a full refund and another date. A weekend for one school needs ${SCHOOL.weekendMin} students. If fewer book, you choose between a seat in the open class and a full refund. Refunds go back the way you paid, within seven days.`,
   },
   {
     title: "The AI Builder Program",

@@ -152,7 +152,7 @@ export function Weekend() {
                 <ul className="flex flex-col">
                   {[
                     ["Their own app", "With its own link, to share, improve or rebuild whenever they like."],
-                    ["A certificate", "With their name, what they built and where to find it."],
+                    ["A certificate", "With their name, what they built and a code that opens it."],
                     ["A better question", "Not “is AI clever?” but “what was it taught, and who did they leave out?”"],
                   ].map(([title, text]) => (
                     <li key={title} className="border-t border-white/14 py-5 first:border-t-0 first:pt-0">

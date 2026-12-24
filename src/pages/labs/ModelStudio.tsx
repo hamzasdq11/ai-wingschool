@@ -42,6 +42,11 @@ export default function ModelStudio() {
     };
   }, []);
 
+  // Fetched early, so Publish still works if a school's internet drops midway.
+  useEffect(() => {
+    void import("qrcode-generator").catch(() => {});
+  }, []);
+
   const save = useCallback((p: Project) => {
     setSaved((prev) => {
       const next = [p, ...prev.filter((x) => x.id !== p.id)].slice(0, MAX_SAVED);

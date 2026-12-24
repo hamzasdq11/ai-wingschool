@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
+import { Qr } from "../../components/Qr";
 import { Feedback, LabButton } from "../LabShell";
 import { explainDraw, toGrid, type Stroke } from "./draw.ts";
 import type { History } from "./model.ts";
@@ -913,6 +914,13 @@ export function PublishStep({
               <a href={link} target="_blank" rel="noreferrer" className="ui-button-secondary" style={{ padding: "0.6rem 1.1rem" }}>
                 Open it
               </a>
+            </div>
+            {/* For lab computers, which rarely have WhatsApp. */}
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[rgba(19,53,184,0.16)] pt-5 max-sm:hidden">
+              <Qr text={link} label={`QR code that opens ${project.title.trim()}`} level="L" pixels={3} />
+              <p className="max-w-[13rem] text-[0.95rem] leading-relaxed text-[#4a4a4a]">
+                Or scan this with a phone. The code holds your whole app, so nobody needs to type the link.
+              </p>
             </div>
           </div>
         )}
