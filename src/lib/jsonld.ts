@@ -67,6 +67,7 @@ export const JSON_LD: Record<string, object[]> = {
       provider: ORG,
       areaServed: { "@type": "Country", name: "India" },
       offers: [
+        { "@type": "Offer", name: "School weekend, per student, paid by parents, from 25 students", price: String(WEEKEND.groupPrice), priceCurrency: "INR" },
         { "@type": "Offer", name: "Teacher session, 3 hours live online, up to 60 teachers", price: String(SCHOOL.teacherSession), priceCurrency: "INR" },
         { "@type": "Offer", name: "AI Build Day, up to 60 students of Classes 6 to 9", price: String(SCHOOL.buildDay), priceCurrency: "INR" },
         { "@type": "Offer", name: "Teacher session and AI Build Day", price: String(SCHOOL.both), priceCurrency: "INR" },

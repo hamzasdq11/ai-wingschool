@@ -23,8 +23,8 @@ const DOORS = [
     href: "/schools",
     who: "For schools",
     title: "Teachers and students",
-    text: "A live session that gets your teachers ready for the Class 6 to 8 AI curriculum, and a Build Day for students.",
-    price: `from ${rupees(SCHOOL.teacherSession)}`,
+    text: "A weekend for your students that costs the school nothing, and a live session that gets teachers ready for the Class 6 to 8 AI curriculum.",
+    price: `Sessions from ${rupees(SCHOOL.teacherSession)}`,
     go: "Ask for a date",
   },
 ];

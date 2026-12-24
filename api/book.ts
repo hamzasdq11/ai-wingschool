@@ -37,6 +37,7 @@ const BATCHES: Record<string, { label: string; starts: string }> = {
   "30-jan": { label: "30 and 31 January", starts: "2027-01-30T11:00:00+05:30" },
 };
 const INTERESTS: Record<string, string> = {
+  weekend: "School weekend (parents pay ₹799 each)",
   teachers: "Teacher session (₹9,999)",
   students: "AI Build Day (₹24,999)",
   both: "Teacher session + AI Build Day (₹29,999)",
@@ -102,8 +103,10 @@ function validate(raw: Record<string, unknown>, now: number): Omit<Row, "code"> 
     if (!BATCHES[batch] || new Date(BATCHES[batch].starts).getTime() < now) return null;
     if (!child || !Number.isInteger(grade) || grade < 6 || grade > 12) return null;
     if (!Number.isInteger(children) || children < 1 || children > 5) return null;
-    const amount = children >= 2 ? children * WEEKEND_GROUP_PRICE : WEEKEND_PRICE;
-    return { ...base, kind: "weekend", batch, child, grade, children, amount };
+    // Set when a school shared its own link: everyone gets the group price.
+    const group = named(raw.group, 80);
+    const amount = group || children >= 2 ? children * WEEKEND_GROUP_PRICE : WEEKEND_PRICE;
+    return { ...base, kind: "weekend", batch, child, grade, children, amount, school: group || null };
   }
 
   if (raw.kind === "school") {
@@ -199,6 +202,7 @@ function teamEmail(row: Row, source: ReturnType<typeof attribution>, saved: bool
     ? [
         ["Booking", row.code],
         ["Weekend", batch],
+        ["With school", row.school],
         ["Child", `${row.child}, Class ${row.grade}`],
         ["Children", row.children],
         ["To collect", rupees(row.amount ?? 0)],

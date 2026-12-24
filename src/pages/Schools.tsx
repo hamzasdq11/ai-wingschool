@@ -8,7 +8,7 @@ import { SchoolForm } from "../components/SchoolForm";
 import { SkyHero } from "../components/SkyHero";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "../lib/contact";
 import { SCHOOL_FAQS } from "../lib/faqs";
-import { SCHOOL, rupees } from "../lib/offers";
+import { SCHOOL, WEEKEND, rupees } from "../lib/offers";
 import { PAGE_META, usePageMeta } from "../lib/seo";
 import { TEACHER_INTRO } from "../lib/team";
 
@@ -16,6 +16,18 @@ const CIRCULAR = "https://cbseacademic.nic.in/web_material/Circulars/2026/15_Cir
 const CURRICULUM = "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf";
 
 const OFFERS = [
+  {
+    name: "School weekend",
+    price: 0,
+    unit: `for the school. Parents pay ${rupees(WEEKEND.groupPrice)} per student`,
+    line: "Two mornings, live online, just for your students",
+    points: [
+      "Classes 6 to 12, from 25 students",
+      "Every student publishes an AI app their family can open",
+      "We write the note to parents and handle bookings, payments and questions",
+      `With ${SCHOOL.freeTrainingFrom} or more students, the teacher session is free`,
+    ],
+  },
   {
     name: "Teacher session",
     price: SCHOOL.teacherSession,
@@ -41,7 +53,7 @@ const OFFERS = [
     ],
   },
   {
-    name: "Both",
+    name: "Session and Build Day",
     price: SCHOOL.both,
     unit: "per school",
     line: "Teachers first, then students",
@@ -106,7 +118,9 @@ export function Schools() {
               Try a lesson now
             </a>
           </div>
-          <p className="mt-6 text-[0.95rem] text-white/80">Teacher sessions from {rupees(SCHOOL.teacherSession)} per school.</p>
+          <p className="mt-6 text-[0.95rem] text-white/80">
+            Start with a weekend for your students, at no cost to the school.
+          </p>
         </SkyHero>
 
         <section className="section-shell" style={{ paddingTop: "4rem" }}>
@@ -212,14 +226,14 @@ export function Schools() {
               Plain <em>prices.</em>
             </h2>
           </Reveal>
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {OFFERS.map((o, i) => (
-              <Reveal key={o.name} delay={i * 80} className="ui-card flex flex-col p-6 sm:p-8">
+              <Reveal key={o.name} delay={i * 80} className="ui-card flex flex-col p-6 sm:p-7">
                 <h3 className="text-[1.15rem] text-[#0a0a0a]">{o.name}</h3>
                 <p className="mt-4 text-[2.7rem] leading-none tracking-[-0.045em] text-[#0a0a0a]" style={{ fontFamily: "var(--font-display)" }}>
                   {rupees(o.price)}
                 </p>
-                <p className="mt-2 text-[0.92rem] text-[#6a6a6a]">{o.unit}</p>
+                <p className="mt-2 text-[0.92rem] leading-snug text-[#5a5a5a] xl:min-h-[2.6rem]">{o.unit}</p>
                 <p className="mt-5 text-[1rem] leading-snug text-[#0a0a0a]">{o.line}</p>
                 <ul className="mt-5 flex flex-1 flex-col gap-2.5">
                   {o.points.map((p) => (
@@ -246,8 +260,8 @@ export function Schools() {
                 Ask for <em>a date.</em>
               </h2>
               <p className="section-body mt-6 max-w-md">
-                We call within one working day, agree a date that suits your timetable, and send an invoice. Half confirms it,
-                the rest is due on the day.
+                We call within one working day and agree a date that suits your timetable. For paid sessions we send an
+                invoice: half confirms the date, the rest is due on the day.
               </p>
               <p className="section-body mt-5 max-w-md">
                 Would you rather talk now?{" "}

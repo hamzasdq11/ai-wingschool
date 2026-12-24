@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { sendBooking, validPhone } from "../lib/booking";
+import { readGroup, sendBooking, validPhone } from "../lib/booking";
 import { whatsappUrl } from "../lib/contact";
 import { useHydrated } from "../lib/hydrated";
 import { BATCHES, WEEKEND, rupees, upcoming, weekendTotal } from "../lib/offers";
@@ -24,8 +24,10 @@ export function WeekendForm() {
   const [state, setState] = useState<"idle" | "sending" | "failed">("idle");
   const [booked, setBooked] = useState<{ code: string; amount: number; label: string } | null>(null);
 
-  const batch = picked || (batches.find((b) => !b.full)?.id ?? "");
-  const amount = weekendTotal(children);
+  const link = useMemo(() => (hydrated ? readGroup() : { group: "", batch: "" }), [hydrated]);
+  const open = batches.filter((b) => !b.full);
+  const batch = picked || (open.find((b) => b.id === link.batch) ?? open[0])?.id || "";
+  const amount = weekendTotal(children, link.group !== "");
   const label = batches.find((b) => b.id === batch)?.label ?? "";
 
   const submit = async (e: React.FormEvent) => {
@@ -33,7 +35,7 @@ export function WeekendForm() {
     if (!validPhone(phone) || !batch) return;
     setState("sending");
     const result = await sendBooking(
-      { kind: "weekend", batch, children, child: child.trim(), grade: Number(grade), name: name.trim(), phone, email: email.trim() },
+      { kind: "weekend", batch, children, child: child.trim(), grade: Number(grade), name: name.trim(), phone, email: email.trim(), group: link.group },
       trap,
     );
     if (result.ok) {
@@ -74,6 +76,7 @@ export function WeekendForm() {
   const fallback = whatsappUrl(
     [
       "Hi Wingschool! I'd like to book the AI Builder Weekend.",
+      ...(link.group ? [`School: ${link.group}`] : []),
       `Dates: ${label}`,
       `Child: ${child.trim()}, Class ${grade}`,
       `Children: ${children}`,
@@ -84,6 +87,12 @@ export function WeekendForm() {
   return (
     <form onSubmit={submit} className="ui-card relative flex flex-col gap-5 p-5 sm:p-8">
       <Trap id={`${ids}-trap`} value={trap} onChange={setTrap} />
+
+      {link.group && (
+        <p className="rounded-[0.9rem] bg-[#eef1fb] px-4 py-3 text-[0.95rem] leading-relaxed text-[#16226f]">
+          You&apos;re booking with {link.group}. The school price is {rupees(WEEKEND.groupPrice)} per child.
+        </p>
+      )}
 
       <fieldset>
         <legend className="mb-2 text-[0.85rem] text-[#3a3a3a]">Which weekend?</legend>
@@ -130,7 +139,7 @@ export function WeekendForm() {
         <Labelled label="Email" note="Optional, for your receipt" htmlFor={`${ids}-email`}>
           <input id={`${ids}-email`} type="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} className="ui-input w-full" autoComplete="email" />
         </Labelled>
-        <Labelled label="How many children?" note={`${rupees(WEEKEND.groupPrice)} each for two or more`} htmlFor={`${ids}-count`}>
+        <Labelled label="How many children?" note={link.group ? undefined : `${rupees(WEEKEND.groupPrice)} each for two or more`} htmlFor={`${ids}-count`}>
           <select id={`${ids}-count`} value={children} onChange={(e) => setChildren(Number(e.target.value))} className="ui-input w-full">
             {[1, 2, 3, 4, 5].map((n) => (
               <option key={n} value={n}>

@@ -20,6 +20,10 @@ export const PROGRAM = {
 };
 
 export const SCHOOL = {
+  /** A weekend just for one school's students. Parents pay WEEKEND.groupPrice
+   *  each through /weekend?group=School+Name, so the school pays nothing. */
+  weekendMin: 25,
+  freeTrainingFrom: 40,
   teacherSession: 9999,
   buildDay: 24999,
   extraStudent: 399,
@@ -44,8 +48,8 @@ export const BATCHES: Batch[] = [
 
 export const upcoming = (now: Date): Batch[] => BATCHES.filter((b) => new Date(b.starts) > now);
 
-export function weekendTotal(children: number): number {
-  return children >= 2 ? children * WEEKEND.groupPrice : WEEKEND.price;
+export function weekendTotal(children: number, withSchool = false): number {
+  return withSchool || children >= 2 ? children * WEEKEND.groupPrice : WEEKEND.price;
 }
 
 export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;

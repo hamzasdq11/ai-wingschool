@@ -1,13 +1,14 @@
 import { useId, useState } from "react";
 import { sendBooking, validPhone } from "../lib/booking";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, whatsappUrl } from "../lib/contact";
-import { SCHOOL, rupees } from "../lib/offers";
+import { SCHOOL, WEEKEND, rupees } from "../lib/offers";
 import { Labelled, PhoneInput, Trap } from "./FormBits";
 
 const WANTS = [
-  { id: "both", label: "Both", price: rupees(SCHOOL.both) },
+  { id: "weekend", label: "School weekend", price: `Parents pay ${rupees(WEEKEND.groupPrice)}` },
   { id: "teachers", label: "Teacher session", price: rupees(SCHOOL.teacherSession) },
   { id: "students", label: "AI Build Day", price: rupees(SCHOOL.buildDay) },
+  { id: "both", label: "Session and Build Day", price: rupees(SCHOOL.both) },
   { id: "unsure", label: "Not sure yet", price: "" },
 ];
 
@@ -19,7 +20,7 @@ export function SchoolForm() {
   const [role, setRole] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [interest, setInterest] = useState("both");
+  const [interest, setInterest] = useState("weekend");
   const [note, setNote] = useState("");
   const [trap, setTrap] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "failed" | "done">("idle");
@@ -116,7 +117,7 @@ export function SchoolForm() {
         </Labelled>
       </div>
       <Labelled label="Dates, numbers, questions" note="Optional" htmlFor={`${ids}-note`}>
-        <textarea id={`${ids}-note`} rows={3} maxLength={600} value={note} onChange={(e) => setNote(e.target.value)} className="ui-input w-full resize-y" placeholder="About 25 teachers, any Saturday in January" />
+        <textarea id={`${ids}-note`} rows={3} maxLength={600} value={note} onChange={(e) => setNote(e.target.value)} className="ui-input w-full resize-y" placeholder="About 40 students, any weekend in January" />
       </Labelled>
       <button type="submit" disabled={state === "sending"} className="ui-button w-full cursor-pointer" style={{ fontSize: "1rem", padding: "1.05rem 1.6rem" }}>
         {state === "sending" ? "Sending…" : "Ask for a date"}

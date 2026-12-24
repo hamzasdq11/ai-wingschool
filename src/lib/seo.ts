@@ -32,7 +32,7 @@ export const PAGE_META = {
     path: "/schools",
     title: "AI Training for Teachers and Students, Classes 6 to 8 | AI Wingschool",
     description:
-      "A live 3-hour session for your teachers, six ready-to-run AI lessons for Classes 6 to 8, and an AI Build Day for students. From ₹9,999 per school.",
+      "An AI weekend for your students at no cost to the school, a live 3-hour session for teachers, and six ready-to-run AI lessons for Classes 6 to 8.",
     image: "/og/schools.jpg",
     imageAlt: "AI lessons your teachers can run on Monday. Teacher sessions and student Build Days for schools.",
   },

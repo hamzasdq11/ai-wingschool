@@ -132,7 +132,7 @@ create table if not exists public.bookings (
   school text check (char_length(school) <= 140),
   city text check (char_length(city) <= 80),
   role text check (char_length(role) <= 60),
-  interest text check (interest in ('teachers','students','both','unsure')),
+  interest text check (interest in ('weekend','teachers','students','both','unsure')),
   note text check (char_length(note) <= 600),
   amount integer check (amount >= 0),
   paid_amount integer check (paid_amount >= 0),

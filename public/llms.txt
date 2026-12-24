@@ -23,9 +23,10 @@ Two live online mornings, Saturday and Sunday, 11:00 am to 1:30 pm IST, for Clas
 
 ## For schools
 
+- **School weekend**, no cost to the school: the AI Builder Weekend run just for one school's students, from 25 students, at ₹799 per student paid by parents. With 40 or more students the teacher session is free.
 - **Teacher session**, ₹9,999 per school: three hours, live online, up to 60 teachers. Every teacher trains and breaks a model, and leaves with six lesson plans for Classes 6, 7 and 8 that follow CBSE's Computational Thinking and AI curriculum.
 - **AI Build Day**, ₹24,999 for up to 60 students of Classes 6 to 9, then ₹399 per extra student. Half a day in the school's computer lab: in person in Kanpur, Lucknow and Ranchi, live online elsewhere.
-- **Both**: ₹29,999.
+- **Teacher session and Build Day together**: ₹29,999.
 
 ## AI Builder Program
 

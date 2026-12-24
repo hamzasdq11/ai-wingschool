@@ -9,6 +9,8 @@ export type WeekendBooking = {
   name: string;
   phone: string;
   email: string;
+  /** The school whose link this came from, if any. */
+  group: string;
 };
 
 export type SchoolEnquiry = {
@@ -37,6 +39,13 @@ export async function sendBooking(booking: WeekendBooking | SchoolEnquiry, trap:
   } catch {
     return { ok: false, error: "network" };
   }
+}
+
+/** From a school's own link, /weekend?group=School+Name&batch=9-jan. */
+export function readGroup(): { group: string; batch: string } {
+  const q = new URLSearchParams(window.location.search);
+  const group = (q.get("group") ?? "").replace(/[^\p{L}\p{M}\p{N} .,'&()-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 80);
+  return { group, batch: q.get("batch") ?? "" };
 }
 
 /** Ten digits, however it was typed: +91, 0-prefixed, spaced or dashed. */

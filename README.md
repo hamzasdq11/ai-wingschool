@@ -125,6 +125,9 @@ table or a mail outage alone never loses a customer.
   note, and send a screenshot on WhatsApp.
 - **When money arrives**: in Table Editor, set `status` to `paid` and
   fill in `paid_amount` and `paid_at`.
+- **School weekends**: send parents
+  `/weekend?group=School+Name&batch=9-jan#book`. The form shows the
+  school's name and the group price, and the name is saved in `school`.
 - **Chasing payment**: send `/pay?code=W-XXXXX&amount=999`.
 - **Referrals**: any `?ref=` on the first link someone opens is saved in
   the booking's `attribution`.
