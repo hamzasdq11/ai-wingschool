@@ -5,6 +5,7 @@ import { Navbar } from "../components/Navbar";
 import { Reveal } from "../components/Reveal";
 import { SkyHero } from "../components/SkyHero";
 import { StickyMobileCTA } from "../components/StickyMobileCTA";
+import { WangQuote } from "../components/WangQuote";
 import { WeekendForm } from "../components/WeekendForm";
 import { WHATSAPP_URL } from "../lib/contact";
 import { WEEKEND_FAQS } from "../lib/faqs";
@@ -115,7 +116,9 @@ export function Weekend() {
           </div>
         </section>
 
-        <section className="section-shell" style={{ paddingTop: 0 }}>
+        <WangQuote />
+
+        <section className="section-shell">
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <Reveal>
               <h2 className="section-heading">
