@@ -2,7 +2,7 @@
 // browser only (the lab pages are lazy-loaded and never server-rendered).
 import * as Blockly from "blockly/core";
 
-export const BLOCK_COLOURS = {
+const BLOCK_COLOURS = {
   move: "#1335b8",
   loop: "#4b63d6",
   logic: "#0d1f6e",

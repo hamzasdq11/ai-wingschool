@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 
 export const SITE_URL = "https://www.aiwingschool.com";
-export const SITE_NAME = "AI Wingschool";
 
 export type PageMeta = {
   /** Canonical path, e.g. "/register". */
