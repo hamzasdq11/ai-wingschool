@@ -35,7 +35,7 @@ export function WangQuote({ coda }: { coda?: React.ReactNode }) {
       <div className="relative px-6 py-28 sm:px-10 sm:py-32 lg:px-16 lg:py-36">
         <Reveal className="max-w-3xl">
           <a
-            href="https://economictimes.indiatimes.com/magazines/panache/young-ai-billionaire-alexandr-wang-urges-teenagers-to-dedicate-all-their-time-to-one-skill-to-seize-todays-tech-opportunities-calling-it-gen-zs-bill-gates-moment/articleshow/124154622.cms"
+            href="https://fortune.com/2025/09/19/alexandr-wang-ai-vibe-coding-next-bill-gates/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-100"
@@ -49,14 +49,15 @@ export function WangQuote({ coda }: { coda?: React.ReactNode }) {
               textDecoration: "none",
             }}
           >
-            Source: Economic Times
+            Source: Fortune, September 2025
           </a>
 
           <blockquote className="mt-7">
             <p
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "clamp(2.6rem, 5.8vw, 5.25rem)",
+                fontSize: "clamp(2.4rem, 5vw, 4.5rem)",
+                maxWidth: "9.2em", // keeps the words clear of his face
                 fontWeight: 400,
                 lineHeight: 1.05,
                 letterSpacing: "-0.035em",
@@ -74,11 +75,10 @@ export function WangQuote({ coda }: { coda?: React.ReactNode }) {
               >
                 “
               </span>
-              The next Bill Gates is a{" "}
-              <em className="display-script" style={{ color: "#ffffff" }}>
-                13-year-old vibe-coding
-              </em>{" "}
-              today.
+              If you are, like, 13 years old, you should spend all of your time{" "}
+              <em className="display-script whitespace-nowrap" style={{ color: "#ffffff" }}>
+                vibe coding.
+              </em>
               <span
                 aria-hidden
                 style={{
